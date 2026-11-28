@@ -66,7 +66,8 @@ sources:
     location: "Journal of Algebraic Combinatorics 54 (2021), no. 3, 893-912; preprint arXiv:1811.10503 (2018)"
     relationship: independently-proves
     note: >-
-      arXiv v6 read, pp. 1-2. Remark 1.1 (p. 2) reports a Mathematica count
+      arXiv v6 read in full (19 pp.); all Fibonacci-sum material is in Section 1,
+      pp. 1-2. Remark 1.1 (p. 2) reports a Mathematica count
       of the Fibonacci-sum permutations for n <= 20, "(f(1), ..., f(20)) =
       (1, 1, 1, 2, 1, 2, 4, 2, 1, 4, 4, 20, 4, 5, 1, 20, 24, 8, 96, 200)",
       and gives "(2, 3)(4, 9)(5, 8)(6, 7)" as "the unique permutation in S9".
