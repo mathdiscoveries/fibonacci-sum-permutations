@@ -7,20 +7,17 @@ project:
     Companion paper, verification archive, and prior-work search logs:
     https://mathdiscoveries.org/results/fibonacci-sum-permutations.
     Unconditional Lean 4 + Mathlib formalization proving that, for every
-    integer k >= 1, there is exactly one permutation p of {1, ..., k} with
-    every i + p(i) a Fibonacci number if and only if k = w(n) for some n >= 1
-    (equivalently, k = M4(l) for some l >= 2), where Layman's sequence is
-    w(n) = floor(F_{n+3} / sqrt(5)) for n >= 1. Formalizes the companion
-    paper's proofs of Hajnal's (2022) "only if" direction, of the "if"
-    direction (Hajnal Conjecture 1, via the block-reversal extension bound and
-    Step Lemma), of the equivalence M4(n + 1) = w(n), and of the floor formula
-    conjectured by Reshetnikov (2015, OEIS A097083). Dated prior-work searches
-    (arXiv, OEIS, zbMATH, CORE 2026-11-20, Google Scholar 2026-11-22) did not
-    find a prior proof of the "if" direction (MathSciNet and print problem
-    sections remain unsearched). Main results: 7 of 7 in pure-kernel Lean 4
-    (100%, all 7 compared in Palomar; 0 certificate-only, 0 written-only;
-    Conjecture 8 open and not counted). Abstract claims: 6 of 6 in pure-kernel
-    Lean 4 (100%).
+    integer k >= 1, there is a unique permutation p of {1, ..., k} with every
+    i + p(i) a Fibonacci number if and only if k = w(n) for some n >= 1
+    (equivalently k = M4(l) for l >= 2), where Layman's sequence satisfies
+    w(n) = floor(F_{n+3} / sqrt(5)). Formalizes the companion paper's proofs
+    of Hajnal's (2022) "only if" direction, Hajnal Conjecture 1 ("if" direction
+    via the extension bound and Step Lemma), M4(n + 1) = w(n), and
+    Reshetnikov's floor formula (OEIS A097083). Main results: 7 of 7 in
+    pure-kernel Lean 4 (100%, all 7 compared in Palomar; Conjecture 8 open).
+    Abstract claims: 6 of 6 in Lean 4 (100%). AI research agents built and
+    directed by Tyler B. Hughes generated and checked this work. No human
+    mathematician has yet refereed the proof.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
