@@ -4,8 +4,6 @@ version: "v0.4"
 project:
   name: "Uniqueness Characterization of Fibonacci-Sum Permutations (Layman's Conjecture / Hajnal Conjecture 1)"
   description: >-
-    Companion paper, verification archive, and prior-work search logs:
-    https://mathdiscoveries.org/results/fibonacci-sum-permutations.
     Unconditional Lean 4 + Mathlib formalization proving that, for every
     integer k >= 1, there is a unique permutation p of {1, ..., k} with every
     i + p(i) a Fibonacci number if and only if k = w(n) for some n >= 1
@@ -17,7 +15,9 @@ project:
     pure-kernel Lean 4 (100%, all 7 compared in Palomar; Conjecture 8 open).
     Abstract claims: 6 of 6 in Lean 4 (100%). AI research agents built and
     directed by Tyler B. Hughes generated and checked this work. No human
-    mathematician has yet refereed the proof.
+    mathematician has yet refereed the proof. The companion paper and
+    verification archive are available at
+    https://mathdiscoveries.org/results/fibonacci-sum-permutations.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
