@@ -4,26 +4,23 @@ version: "v0.4"
 project:
   name: "Uniqueness Characterization of Fibonacci-Sum Permutations (Layman's Conjecture / Hajnal Conjecture 1)"
   description: >-
+    Companion paper, verification archive, and prior-work search logs:
+    https://mathdiscoveries.org/results/fibonacci-sum-permutations.
     Unconditional Lean 4 + Mathlib formalization proving that, for every
     integer k >= 1, there is exactly one permutation p of {1, ..., k} with
     every i + p(i) a Fibonacci number if and only if k = w(n) for some n >= 1
     (equivalently, k = M4(l) for some l >= 2), where Layman's sequence is
-    w(n) = floor(F_{n+3} / sqrt(5)) for n >= 1. Formalizes the companion paper's
-    proofs of Hajnal's (2022) "only if" direction, of the "if" direction
-    (Hajnal Conjecture 1, by a step lemma) and of the floor formula
-    conjectured by Reshetnikov (2015, OEIS A097083). Companion
-    write-up and dated prior-work searches (arXiv, OEIS, zbMATH, CORE
-    2026-11-20, Google Scholar 2026-11-22) are published at
-    https://mathdiscoveries.org/results/fibonacci-sum-permutations; the "if"
-    direction was not found in those logged searches (MathSciNet and print
-    problem sections remain unsearched). Coverage by this package's Palomar
-    comparison: of the companion paper's 7 main results, 3 are compared in
-    Lean in full (43%; Theorems 1 and 7 and Corollary 2) and 1 in part
-    (Theorem 6: a(w_n) = 1, without its clause that no valid permutation has
-    a sum F_{n+1}); Propositions 3 and 4 and Theorem 5, with the full Theorem
-    6, are proved in this package's Lean library but not compared;
-    Conjecture 8 is open and not counted. Abstract claims: 3 of 6 compared in
-    full (50%), 1 in part, 2 proved in the library but not compared.
+    w(n) = floor(F_{n+3} / sqrt(5)) for n >= 1. Formalizes the companion
+    paper's proofs of Hajnal's (2022) "only if" direction, of the "if"
+    direction (Hajnal Conjecture 1, via the block-reversal extension bound and
+    Step Lemma), of the equivalence M4(n + 1) = w(n), and of the floor formula
+    conjectured by Reshetnikov (2015, OEIS A097083). Dated prior-work searches
+    (arXiv, OEIS, zbMATH, CORE 2026-11-20, Google Scholar 2026-11-22) did not
+    find a prior proof of the "if" direction (MathSciNet and print problem
+    sections remain unsearched). Main results: 7 of 7 in pure-kernel Lean 4
+    (100%, all 7 compared in Palomar; 0 certificate-only, 0 written-only;
+    Conjecture 8 open and not counted). Abstract claims: 6 of 6 in pure-kernel
+    Lean 4 (100%).
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -43,24 +40,27 @@ sources:
     location: "Acta Universitatis Sapientiae, Mathematica 14(2) (2022), 231-238"
     relationship: adapts
     note: >-
-      Proves the 'only if' direction of the uniqueness characterization,
+      Proves the 'only if' direction of the uniqueness characterization (using
+      the block-reversal extension bound formalized in extension_count_ge),
       formalized as part of hajnal_conjecture_1 and hajnal_conjecture_1_M4 by
       way of the companion paper's self-contained proof, which follows
       Hajnal's, and poses the 'if' direction as Conjecture 1, which the
-      companion paper proves (Theorem 6).
+      companion paper proves (Theorem 6, formalized in layman_unique_strong and
+      layman_unique_if).
   - title: "OEIS A097083: Numbers k having a unique Fibonacci-sum permutation"
     authors:
       - "John W. Layman"
     id: "https://oeis.org/A097083"
     type: other
-    location: "OEIS A097083 (Layman 2004; floor formula by V. Reshetnikov 2015)"
+    location: "OEIS A097083 (Layman 2004; extension comment by D. Wasserman 2007; floor formula by V. Reshetnikov 2015)"
     relationship: background
     note: >-
-      Introduces the uniqueness sequence (alongside counts in OEIS A097082)
-      and records Reshetnikov's (2015) conjectured closed form
-      w(n) = floor(F_{n+3} / sqrt(5)). The entry gives no proof; the floor
-      formula is proved in the companion paper (Theorem 7) and formalized in
-      w_eq_floor_fib_div_sqrt5.
+      Introduces the uniqueness sequence (alongside counts in OEIS A097082),
+      notes D. Wasserman's (2007) block-reversal lower bound
+      (extension_count_ge), and records V. Reshetnikov's (2015) conjectured
+      closed form w(n) = floor(F_{n+3} / sqrt(5)). The entry gives no proof;
+      the floor formula is proved in the companion paper (Theorem 7) and
+      formalized in w_eq_floor_fib_div_sqrt5.
   - title: "On permutations of {1,...,n} and related topics"
     authors:
       - "Zhi-Wei Sun"
@@ -73,9 +73,10 @@ sources:
       of the Fibonacci-sum permutations for n <= 20, "(f(1), ..., f(20)) =
       (1, 1, 1, 2, 1, 2, 4, 2, 1, 4, 4, 20, 4, 5, 1, 20, 24, 8, 96, 200)",
       and gives "(2, 3)(4, 9)(5, 8)(6, 7)" as "the unique permutation in S9".
-      Since w(1), ..., w(6) = 1, 2, 3, 5, 9, 15, layman_unique_if
-      independently proves those uniqueness counts. Sun also proves, in
-      Corollary 1.1, that a valid involution exists for every positive k.
+      Since w(1), ..., w(6) = 1, 2, 3, 5, 9, 15, layman_unique_if and
+      layman_unique_strong independently prove those uniqueness counts. Sun
+      also proves, in Corollary 1.1, that a valid involution exists for every
+      positive k.
   - title: "Unique Fibonacci-Sum Permutations: Proof of Hajnal's Conjecture and Reshetnikov's Floor Formula"
     authors:
       - "Tyler B. Hughes"
@@ -86,24 +87,27 @@ sources:
     author_endorsement: participated
     note: >-
       The companion paper. It states and proves in writing every compared
-      statement of this package (Theorems 1, 6 and 7, Corollary 2), and the
-      Lean work formalizes them; the formalization presents no result that the
-      paper does not. The "only if" direction is Hajnal's printed theorem
-      (listed above), of which the paper gives a self-contained proof. Logged
-      prior-work searches (arXiv, OEIS edit histories, zbMATH, Semantic
-      Scholar, OpenAlex, CORE 2026-11-20, Google Scholar 2026-11-22) did not
-      find a prior proof of the "if" direction; MathSciNet, full zbMATH
-      review, and print problem sections remain unsearched. AI research
-      agents built and directed by Tyler B. Hughes generated and checked this
-      work. No human mathematician has yet refereed the proof.
+      statement of this package (Theorems 1, 5, 6, and 7, Corollary 2, and
+      Propositions 3 and 4), and the Lean work formalizes them; the
+      formalization presents no result that the paper does not. The "only if"
+      direction is Hajnal's printed theorem (listed above), of which the paper
+      gives a self-contained proof. Logged prior-work searches (arXiv, OEIS
+      edit histories, zbMATH, Semantic Scholar, OpenAlex, CORE 2026-11-20,
+      Google Scholar 2026-11-22) did not find a prior proof of the "if"
+      direction; MathSciNet, full zbMATH review, and print problem sections
+      remain unsearched. AI research agents built and directed by Tyler B.
+      Hughes generated and checked this work. No human mathematician has yet
+      refereed the proof.
 
 related_formalizations: []
 
 status:
   scope: >-
     Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
-    sorry, zero native_decide): layman_unique_if, hajnal_conjecture_1,
-    hajnal_conjecture_1_M4, and w_eq_floor_fib_div_sqrt5.
+    sorry, zero native_decide) across all 7 main results (8 compared theorems):
+    hajnal_conjecture_1, hajnal_conjecture_1_M4, M4_eq_w, extension_count_ge,
+    step_lemma, layman_unique_strong, layman_unique_if, and
+    w_eq_floor_fib_div_sqrt5.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -125,8 +129,8 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     The proofs, written in the companion paper, and the Lean 4 formalization
-    were produced by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed
-    the proof.
+    were produced by AI research agents built and directed by Tyler B. Hughes.
+    No human mathematician has yet refereed the proof.
 
 fidelity:
   divergences: ""
@@ -143,22 +147,42 @@ review:
 alignment:
   namespace: "FibSumPermChallenge"
   statements:
-    - source: "If-direction of Layman's conjecture"
-      lean: "FibSumPermChallenge.layman_unique_if"
-      module: "Challenge"
-      status: proved
-      note: "Unique Fibonacci-sum permutation at every Layman number w(n)."
-    - source: "Complete characterization (Layman w)"
+    - source: "Complete characterization (Layman w; Theorem 1)"
       lean: "FibSumPermChallenge.hajnal_conjecture_1"
       module: "Challenge"
       status: proved
-      note: "For k >= 1, fibPermCount k = 1 iff k = w(n) for some n >= 1."
-    - source: "Complete characterization (Hajnal M4)"
+      note: "For k >= 1, fibPermCount k = 1 iff k = w(n) for some n >= 1 (Theorem 1 of the companion paper)."
+    - source: "Complete characterization (Hajnal M4; Corollary 2)"
       lean: "FibSumPermChallenge.hajnal_conjecture_1_M4"
       module: "Challenge"
       status: proved
-      note: "For k >= 1, fibPermCount k = 1 iff k = M4(l) for some l >= 2."
-    - source: "Floor formula w(n) = floor(F_{n+3} / sqrt(5))"
+      note: "For k >= 1, fibPermCount k = 1 iff k = M4(l) for some l >= 2 (Corollary 2 of the companion paper)."
+    - source: "Equivalence M4(n + 1) = w(n) (Proposition 3)"
+      lean: "FibSumPermChallenge.M4_eq_w"
+      module: "Challenge"
+      status: proved
+      note: "Equivalence between Hajnal's partial-sum sequence M4(n + 1) and Layman's sequence w(n) for all n >= 1 (Proposition 3 of the companion paper)."
+    - source: "Block-reversal extension bound (Proposition 4)"
+      lean: "FibSumPermChallenge.extension_count_ge"
+      module: "Challenge"
+      status: proved
+      note: "For any positive Fibonacci number s with k < s <= 2 * k, fibPermCount (s - k - 1) <= fibPermCount k (Proposition 4 of the companion paper; Wasserman 2007 / Hajnal 2022)."
+    - source: "Step Lemma (Theorem 5)"
+      lean: "FibSumPermChallenge.step_lemma"
+      module: "Challenge"
+      status: proved
+      note: "Propagates uniqueness and absence of sum F_{j+2} from [t] to [k] under the Fibonacci scale hypotheses (Theorem 5 of the companion paper)."
+    - source: "Strengthened uniqueness invariant (Theorem 6)"
+      lean: "FibSumPermChallenge.layman_unique_strong"
+      module: "Challenge"
+      status: proved
+      note: "For every n >= 1, fibPermCount (w n) = 1 and every valid permutation of [w n] avoids sum F_{n+1} (Theorem 6 of the companion paper)."
+    - source: "If-direction of Layman's conjecture (Theorem 6 uniqueness clause)"
+      lean: "FibSumPermChallenge.layman_unique_if"
+      module: "Challenge"
+      status: proved
+      note: "Uniqueness clause fibPermCount (w n) = 1 for all n >= 1 (direct projection of Theorem 6, retained from earlier versions)."
+    - source: "Floor formula w(n) = floor(F_{n+3} / sqrt(5)) (Theorem 7)"
       lean: "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5"
       module: "Challenge"
       status: proved
