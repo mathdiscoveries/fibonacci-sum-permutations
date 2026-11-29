@@ -86,8 +86,15 @@ sources:
     note: >-
       The companion paper. It states and proves in writing every compared
       statement of this package (Theorems 1, 5, 6, and 7, Corollary 2, and
-      Propositions 3 and 4), and the Lean work formalizes them; the
-      formalization presents no result that the paper does not. The "only if"
+      Propositions 3 and 4), and the Lean work formalizes them; no compared
+      statement goes beyond the paper. The uncompared library modules
+      FibSumPerm/SequenceFormulas.lean and FibSumPerm/StructureAndCounts.lean
+      additionally prove results the paper does not present: the conjectural
+      formula lines of OEIS A097083 (Detlefs 2011, Mathar 2011, Wasserman 2007
+      bisections), the explicit unique permutation and its fixed-point count,
+      the involution-parity congruence, Sun's Corollary 1.1, and exponential
+      lower bounds at k = F_j - 1; these are not part of this Palomar
+      comparison. The "only if"
       direction is Hajnal's printed theorem (listed above), of which the paper
       gives a self-contained proof. Logged prior-work searches (arXiv, OEIS
       edit histories, zbMATH, Semantic Scholar, OpenAlex, CORE 2026-11-20,
