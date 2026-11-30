@@ -13,8 +13,7 @@ project:
     via the extension bound and Step Lemma), M4(n + 1) = w(n), and
     Reshetnikov's floor formula (OEIS A097083). Main results: 7 of 7 in
     pure-kernel Lean 4 (100%, all 7 compared in Palomar; Conjecture 8 open).
-    Abstract claims: 6 of 6 in Lean 4 (100%). AI research agents built and
-    directed by Tyler B. Hughes generated and checked this work. No human
+    Abstract claims: 6 of 6 in Lean 4 (100%). AI research agents generated and checked this work. No human
     mathematician has yet refereed the proof. The companion paper and
     verification archive are available at
     https://mathdiscoveries.org/results/fibonacci-sum-permutations.
