@@ -31,3 +31,9 @@ lake build Challenge Solution FibSumPerm
 lake env lean FibSumPerm/Verify.lean
 lake comparator --paranoid --inadvisably-no-sandbox
 ```
+
+## Prior Work and Antecedents
+
+- **Peter Hajnal**, *"A short note on Layman permutations"* (`https://doi.org/10.2478/ausm-2022-0015`) — Proves the 'only if' direction of the uniqueness characterization (using the block-reversal extension bound formalized in extension_count_ge), formalized as part of hajnal_conjecture_1 and hajnal_conjecture_1_M4 by way of the companion paper's...
+- **John W. Layman**, *"OEIS A097083: Numbers k having a unique Fibonacci-sum permutation"* (`https://oeis.org/A097083`) — Introduces the uniqueness sequence (alongside counts in OEIS A097082), notes D. Wasserman's (2007) block-reversal lower bound (extension_count_ge), and records V. Reshetnikov's (2015) conjectured closed form w(n) = floor(F_{n+3} / sqrt(5)). The entry gives...
+- **Zhi-Wei Sun**, *"On permutations of {1,...,n} and related topics"* (`https://doi.org/10.1007/s10801-021-01028-8`) — arXiv v6 read in full (19 pp.); all Fibonacci-sum material is in Section 1, pp. 1-2. Remark 1.1 (p. 2) reports a Mathematica count of the Fibonacci-sum permutations for n <= 20, "(f(1), ..., f(20)) = (1, 1, 1, 2, 1, 2, 4, 2, 1, 4, 4, 20, 4, 5, 1, 20, 24...
