@@ -13,7 +13,7 @@ project:
     via the extension bound and Step Lemma), M4(n + 1) = w(n), and
     Reshetnikov's floor formula (OEIS A097083). Main results: 7 of 7 in
     pure-kernel Lean 4 (100%, all 7 compared in Palomar; Conjecture 8 open).
-    Abstract claims: 6 of 6 in Lean 4 (100%). AI research agents generated and checked this work. No human
+    Abstract claims: 6 of 6 in Lean 4 (100%). AI systems generated and checked this work. No human
     mathematician has yet refereed the proof. The companion paper and
     verification archive are available at
     https://mathdiscoveries.org/results/fibonacci-sum-permutations.
@@ -99,7 +99,7 @@ sources:
       edit histories, zbMATH, Semantic Scholar, OpenAlex, CORE 2026-11-20,
       Google Scholar 2026-11-22) did not find a prior proof of the "if"
       direction; MathSciNet, full zbMATH review, and print problem sections
-      remain unsearched. AI research agents built and directed by Tyler B.
+      remain unsearched. AI systems built and directed by Tyler B.
       Hughes generated and checked this work. No human mathematician has yet
       refereed the proof.
       Companion page: https://mathdiscoveries.org/results/fibonacci-sum-permutations.
@@ -121,7 +121,7 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
+      framework: "AI system pipeline built and directed by Tyler B. Hughes"
       tool_setup: >-
         Autonomous builder, adversarial falsifier, and reviewer agents
         discovered the step-lemma proof and formalized the full characterization
@@ -134,7 +134,7 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     The proofs, written in the companion paper, and the Lean 4 formalization
-    were produced by AI research agents built and directed by Tyler B. Hughes.
+    were produced by AI systems built and directed by Tyler B. Hughes.
     No human mathematician has yet refereed the proof.
 
 fidelity:
