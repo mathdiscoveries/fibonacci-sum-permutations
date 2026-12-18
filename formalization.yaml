@@ -182,12 +182,14 @@ review:
   notes: >-
     Automated statement-fidelity review by AI review systems examined the
     formal theorem statements, definitions, sanity witnesses, and domain guards
-    against the informal mathematical claims (comparing blind English
-    back-translations against the source claims, as documented in
-    FibSumPerm/fidelity.json). Mechanical verification was checked via lake
-    build and FibSumPerm/Verify.lean (zero sorry, zero native_decide, standard
-    axioms propext, Quot.sound, Classical.choice only). No human mathematician
-    has yet refereed the proof.
+    against the informal mathematical claims; FibSumPerm/fidelity.json records
+    the source claims, Lean declaration hashes, fidelity judgments, and domain
+    checks (any separate internal review logs are omitted from the public
+    export). Mechanical verification was checked locally via lake build and
+    FibSumPerm/Verify.lean (zero sorry in Solution.lean and the proved library,
+    zero native_decide, standard axioms propext, Quot.sound, Classical.choice
+    only; Challenge.lean holds the 8 intentional comparator sorry stubs). No
+    human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "FibSumPermChallenge"
