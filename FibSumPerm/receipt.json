@@ -1,0 +1,1510 @@
+{
+  "status": "PASS",
+  "verify_file": "FibSumPerm/Verify.lean",
+  "declarations_verified": 112,
+  "axioms_stdout_sha256": "3325e17888f18f404ca9ea20d52080bbef4909307db7005c583d4ab27bd05bc4",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 78,
+      "kind": "nat_truncating_sub",
+      "declaration": "FibSumPermChallenge.extension_count_ge",
+      "snippet": "fibPermCount (s - k - 1) ≤ fibPermCount k",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 84,
+      "kind": "nat_truncating_sub",
+      "declaration": "FibSumPermChallenge.step_lemma",
+      "snippet": "(ht : t = Nat.fib (j + 3) - 1 - k)",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 57,
+      "kind": "nat_truncating_sub",
+      "declaration": "FibSumPermChallenge.w",
+      "snippet": "| n + 3 => Nat.fib (n + 5) - w (n + 1) - 1",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 106,
+      "kind": "division_operator",
+      "declaration": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+      "snippet": "(w n : ℤ) = ⌊(Nat.fib (n + 3) : ℝ) / Real.sqrt 5⌋",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 106,
+      "kind": "junk_value_api",
+      "declaration": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+      "api": "Real.sqrt",
+      "snippet": "(w n : ℤ) = ⌊(Nat.fib (n + 3) : ℝ) / Real.sqrt 5⌋",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 8,
+    "exact_lean_claims": 8,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 8,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "FibSumPerm.fib_step": "∀ (n : Nat), Eq (Nat.fib (instHAdd.hAdd n 2)) (instHAdd.hAdd (Nat.fib (instHAdd.hAdd n 1)) (Nat.fib n))",
+      "FibSumPerm.fib_pos_of_pos": "∀ {j : Nat}, instLENat.le 1 j → instLTNat.lt 0 (Nat.fib j)",
+      "FibSumPerm.isFib_fib": "∀ {j : Nat}, instLENat.le 1 j → FibSumPerm.IsFib (Nat.fib j)",
+      "FibSumPerm.fib_ge_sub_one": "∀ (j : Nat), instLENat.le (instHSub.hSub j 1) (Nat.fib j)",
+      "FibSumPerm.isFib_iff_bounded": "∀ (m : Nat),   Iff (FibSumPerm.IsFib m)     (And (instLTNat.lt 0 m)       (Exists fun j => And (SetLike.instMembership.mem (Finset.range (instHAdd.hAdd m 2)) j) (Eq (Nat.fib j) m)))",
+      "FibSumPerm.IsValidFibPerm.symm": "∀ {k : Nat} {p : Equiv.Perm (Fin k)}, FibSumPerm.IsValidFibPerm k p → FibSumPerm.IsValidFibPerm k (Equiv.symm p)",
+      "FibSumPerm.fibPermCount_zero": "Eq (FibSumPerm.fibPermCount 0) 1",
+      "FibSumPerm.fib_strictMono_from_two": "∀ {a b : Nat}, instLENat.le 2 a → instLTNat.lt a b → instLTNat.lt (Nat.fib a) (Nat.fib b)",
+      "FibSumPerm.not_isFib_between": "∀ (a m : Nat), FibSumPerm.IsFib m → instLTNat.lt (Nat.fib a) m → instLTNat.lt m (Nat.fib (instHAdd.hAdd a 1)) → False",
+      "FibSumPerm.eq_fib_of_isFib_between": "∀ (a m : Nat),   FibSumPerm.IsFib m →     instLTNat.lt (Nat.fib a) m → instLTNat.lt m (Nat.fib (instHAdd.hAdd a 2)) → Eq m (Nat.fib (instHAdd.hAdd a 1))",
+      "FibSumPerm.exists_fib_scale": "∀ {k : Nat},   instLENat.le 1 k →     Exists fun j =>       And (instLENat.le 3 j)         (And (instLENat.le (Nat.fib j) (instHMul.hMul 2 k))           (instLTNat.lt (instHMul.hMul 2 k) (Nat.fib (instHAdd.hAdd j 1))))",
+      "FibSumPerm.w_bounds": "∀ (n : Nat),   instLENat.le 1 n →     And (instLENat.le (Nat.fib (instHAdd.hAdd n 1)) (FibSumPerm.w n))       (And (instLENat.le (instHAdd.hAdd (FibSumPerm.w n) 1) (Nat.fib (instHAdd.hAdd n 2)))         (And (instLENat.le (Nat.fib (instHAdd.hAdd n 2)) (instHMul.hMul 2 (FibSumPerm.w n)))           (instLTNat.lt (instHMul.hMul 2 (FibSumPerm.w n)) (Nat.fib (instHAdd.hAdd n 3)))))",
+      "FibSumPerm.w_add_w_add_one": "∀ (n : Nat),   Eq (instHAdd.hAdd (instHAdd.hAdd (FibSumPerm.w n) (FibSumPerm.w (instHAdd.hAdd n 2))) 1) (Nat.fib (instHAdd.hAdd n 4))",
+      "FibSumPerm.w_add_four": "∀ (n : Nat), Eq (FibSumPerm.w (instHAdd.hAdd n 4)) (instHAdd.hAdd (Nat.fib (instHAdd.hAdd n 5)) (FibSumPerm.w n))",
+      "FibSumPerm.two_mul_w_add_two_le": "∀ (n : Nat),   instLENat.le 3 n → instLENat.le (instHAdd.hAdd (instHMul.hMul 2 (FibSumPerm.w n)) 2) (Nat.fib (instHAdd.hAdd n 3))",
+      "FibSumPerm.M4_eq_w": "∀ (n : Nat), instLENat.le 1 n → Eq (FibSumPerm.M4 (instHAdd.hAdd n 1)) (FibSumPerm.w n)",
+      "FibSumPerm.lucas_succ_eq_fib_add_fib": "∀ (m : Nat), Eq (FibSumPerm.lucas (instHAdd.hAdd m 1)) (instHAdd.hAdd (Nat.fib m) (Nat.fib (instHAdd.hAdd m 2)))",
+      "FibSumPerm.lucas_add_four": "∀ (m : Nat),   Eq (FibSumPerm.lucas (instHAdd.hAdd m 4))     (instHAdd.hAdd (FibSumPerm.lucas m) (instHMul.hMul 5 (Nat.fib (instHAdd.hAdd m 2))))",
+      "FibSumPerm.cassini_identity": "∀ (m : Nat),   Eq     (instHSub.hSub (instHMul.hMul (Nat.fib m).cast (Nat.fib (instHAdd.hAdd m 2)).cast)       (instHPow.hPow (Nat.fib (instHAdd.hAdd m 1)).cast 2))     (instHPow.hPow (-1) (instHAdd.hAdd m 1))",
+      "FibSumPerm.lucas_sq_sub_five_fib_sq": "∀ (m : Nat),   Eq (instHSub.hSub (instHPow.hPow (FibSumPerm.lucas m).cast 2) (instHMul.hMul 5 (instHPow.hPow (Nat.fib m).cast 2)))     (instHMul.hMul 4 (instHPow.hPow (-1) m))",
+      "FibSumPerm.lucas_sandwich_w": "∀ (n : Nat),   instLENat.le 1 n →     And (instLENat.le (instHAdd.hAdd (instHMul.hMul 5 (FibSumPerm.w n)) 1) (FibSumPerm.lucas (instHAdd.hAdd n 3)))       (instLENat.le (FibSumPerm.lucas (instHAdd.hAdd n 3)) (instHAdd.hAdd (instHMul.hMul 5 (FibSumPerm.w n)) 4))",
+      "FibSumPerm.extendPerm_last": "∀ (k s : Nat) (hks : instLTNat.lt k s) (hs2k : instLENat.le s (instHMul.hMul 2 k))   (q : Equiv.Perm (Fin (instHSub.hSub (instHSub.hSub s k) 1))),   Eq (EquivLike.toFunLike.coe (FibSumPerm.extendPerm k s hks hs2k q) ⟨instHSub.hSub k 1, ⋯⟩).val     (instHSub.hSub (instHSub.hSub s k) 1)",
+      "FibSumPerm.extendPerm_injective": "∀ (k s : Nat) (hks : instLTNat.lt k s) (hs2k : instLENat.le s (instHMul.hMul 2 k)),   Function.Injective (FibSumPerm.extendPerm k s hks hs2k)",
+      "FibSumPerm.extendPerm_valid": "∀ {k s : Nat},   FibSumPerm.IsFib s →     ∀ (hks : instLTNat.lt k s) (hs2k : instLENat.le s (instHMul.hMul 2 k))       {q : Equiv.Perm (Fin (instHSub.hSub (instHSub.hSub s k) 1))},       FibSumPerm.IsValidFibPerm (instHSub.hSub (instHSub.hSub s k) 1) q →         FibSumPerm.IsValidFibPerm k (FibSumPerm.extendPerm k s hks hs2k q)",
+      "FibSumPerm.extension_count_ge": "∀ {k s : Nat},   FibSumPerm.IsFib s →     instLTNat.lt k s →       instLENat.le s (instHMul.hMul 2 k) →         instLENat.le (FibSumPerm.fibPermCount (instHSub.hSub (instHSub.hSub s k) 1)) (FibSumPerm.fibPermCount k)",
+      "FibSumPerm.fibPermCount_pos": "∀ (k : Nat), instLENat.le 1 (FibSumPerm.fibPermCount k)",
+      "FibSumPerm.two_le_fibPermCount_of_two_fibs": "∀ {k s₁ s₂ : Nat},   FibSumPerm.IsFib s₁ →     FibSumPerm.IsFib s₂ →       instLTNat.lt k s₁ →         instLTNat.lt s₁ s₂ → instLENat.le s₂ (instHMul.hMul 2 k) → instLENat.le 2 (FibSumPerm.fibPermCount k)",
+      "FibSumPerm.step_lemma": "∀ {j k t : Nat},   instLENat.le 3 j →     instLENat.le (Nat.fib (instHAdd.hAdd j 2)) k →       instLTNat.lt (instHMul.hMul 2 k) (instHAdd.hAdd (Nat.fib (instHAdd.hAdd j 3)) (Nat.fib (instHAdd.hAdd j 2))) →         Eq t (instHSub.hSub (instHSub.hSub (Nat.fib (instHAdd.hAdd j 3)) 1) k) →           instLENat.le 1 t →             instLENat.le (Nat.fib (instHAdd.hAdd j 1)) (instHMul.hMul 2 t) →               instLTNat.lt (instHMul.hMul 2 t) (Nat.fib (instHAdd.hAdd j 2)) →                 Eq (FibSumPerm.fibPermCount t) 1 →                   (∀ (q : Equiv.Perm (Fin t)),                       FibSumPerm.IsValidFibPerm t q →                         ∀ (i : Fin t),                           Ne (instHAdd.hAdd (instHAdd.hAdd i.val 1) (instHAdd.hAdd (EquivLike.toFunLike.coe q i).val 1))                             (Nat.fib j)) →                     And (Eq (FibSumPerm.fibPermCount k) 1)                       (∀ (p : Equiv.Perm (Fin k)),                         FibSumPerm.IsValidFibPerm k p →                           ∀ (i : Fin k),                             Ne                               (instHAdd.hAdd (instHAdd.hAdd i.val 1)                                 (instHAdd.hAdd (EquivLike.toFunLike.coe p i).val 1))                               (Nat.fib (instHAdd.hAdd j 2)))",
+      "FibSumPerm.fibPermCount_one": "Eq (FibSumPerm.fibPermCount 1) 1",
+      "FibSumPerm.valid_two_eq_swap": "∀ {p : Equiv.Perm (Fin 2)}, FibSumPerm.IsValidFibPerm 2 p → Eq p (Equiv.swap 0 1)",
+      "FibSumPerm.fibPermCount_two": "Eq (FibSumPerm.fibPermCount 2) 1",
+      "FibSumPerm.no_sum_two_of_valid_two": "∀ (p : Equiv.Perm (Fin 2)),   FibSumPerm.IsValidFibPerm 2 p →     ∀ (i : Fin 2),       Ne (instHAdd.hAdd (instHAdd.hAdd i.val 1) (instHAdd.hAdd (EquivLike.toFunLike.coe p i).val 1)) (Nat.fib 3)",
+      "FibSumPerm.valid_three_eq_swap": "∀ {p : Equiv.Perm (Fin 3)}, FibSumPerm.IsValidFibPerm 3 p → Eq p (Equiv.swap 1 2)",
+      "FibSumPerm.fibPermCount_three": "Eq (FibSumPerm.fibPermCount 3) 1",
+      "FibSumPerm.no_sum_three_of_valid_three": "∀ (p : Equiv.Perm (Fin 3)),   FibSumPerm.IsValidFibPerm 3 p →     ∀ (i : Fin 3),       Ne (instHAdd.hAdd (instHAdd.hAdd i.val 1) (instHAdd.hAdd (EquivLike.toFunLike.coe p i).val 1)) (Nat.fib 4)",
+      "FibSumPerm.fibPermCount_four": "Eq (FibSumPerm.fibPermCount 4) 2",
+      "FibSumPerm.fibPermCount_five": "Eq (FibSumPerm.fibPermCount 5) 1",
+      "FibSumPerm.fibPermCount_six": "Eq (FibSumPerm.fibPermCount 6) 2",
+      "FibSumPerm.two_le_fibPermCount_ten": "instLENat.le 2 (FibSumPerm.fibPermCount 10)",
+      "FibSumPerm.layman_unique_strong": "∀ (n : Nat),   instLENat.le 1 n →     And (Eq (FibSumPerm.fibPermCount (FibSumPerm.w n)) 1)       (∀ (p : Equiv.Perm (Fin (FibSumPerm.w n))),         FibSumPerm.IsValidFibPerm (FibSumPerm.w n) p →           ∀ (i : Fin (FibSumPerm.w n)),             Ne (instHAdd.hAdd (instHAdd.hAdd i.val 1) (instHAdd.hAdd (EquivLike.toFunLike.coe p i).val 1))               (Nat.fib (instHAdd.hAdd n 1)))",
+      "FibSumPerm.layman_unique_if": "∀ (n : Nat), instLENat.le 1 n → Eq (FibSumPerm.fibPermCount (FibSumPerm.w n)) 1",
+      "FibSumPerm.layman_unique_only_if": "∀ (k : Nat),   instLENat.le 1 k → Eq (FibSumPerm.fibPermCount k) 1 → Exists fun n => And (instLENat.le 1 n) (Eq k (FibSumPerm.w n))",
+      "FibSumPerm.hajnal_conjecture_1": "∀ (k : Nat),   instLENat.le 1 k →     Iff (Eq (FibSumPerm.fibPermCount k) 1) (Exists fun n => And (instLENat.le 1 n) (Eq k (FibSumPerm.w n)))",
+      "FibSumPerm.hajnal_conjecture_1_M4": "∀ (k : Nat),   instLENat.le 1 k →     Iff (Eq (FibSumPerm.fibPermCount k) 1) (Exists fun l => And (instLENat.le 2 l) (Eq k (FibSumPerm.M4 l)))",
+      "FibSumPerm.w_sq_sandwich": "∀ (n : Nat),   instLENat.le 1 n →     And       (instLTNat.lt (instHMul.hMul 5 (instHPow.hPow (FibSumPerm.w n) 2))         (instHPow.hPow (Nat.fib (instHAdd.hAdd n 3)) 2))       (instLTNat.lt (instHPow.hPow (Nat.fib (instHAdd.hAdd n 3)) 2)         (instHMul.hMul 5 (instHPow.hPow (instHAdd.hAdd (FibSumPerm.w n) 1) 2)))",
+      "FibSumPerm.w_eq_floor_fib_div_sqrt5": "∀ (n : Nat),   instLENat.le 1 n →     Eq (FibSumPerm.w n).cast (Int.floor (instHDiv.hDiv (Nat.fib (instHAdd.hAdd n 3)).cast (Real.sqrt 5)))",
+      "FibSumPerm.w_eq_lucas_div_five": "∀ (n : Nat), instLENat.le 1 n → Eq (FibSumPerm.w n) (instHDiv.hDiv (FibSumPerm.lucas (instHAdd.hAdd n 3)) 5)",
+      "FibSumPerm.lucas_mod_five_add_four": "∀ (m : Nat), Eq (instHMod.hMod (FibSumPerm.lucas (instHAdd.hAdd m 4)) 5) (instHMod.hMod (FibSumPerm.lucas m) 5)",
+      "FibSumPerm.lucas_mod_five_cycle": "∀ (m : Nat),   Eq (instHMod.hMod (FibSumPerm.lucas m) 5)     (ite (Eq (instHMod.hMod m 4) 0) 2 (ite (Eq (instHMod.hMod m 4) 1) 1 (ite (Eq (instHMod.hMod m 4) 2) 3 4)))",
+      "FibSumPerm.lucas_mod_five_ne_zero": "∀ (m : Nat), Ne (instHMod.hMod (FibSumPerm.lucas m) 5) 0",
+      "FibSumPerm.w_detlefs_recurrence": "∀ (n : Nat),   Eq (FibSumPerm.w (instHAdd.hAdd n 2))     (instHAdd.hAdd (instHAdd.hAdd (FibSumPerm.w (instHAdd.hAdd n 1)) (FibSumPerm.w n))       (instHMod.hMod (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd n 2) (instHAdd.hAdd n 3)) 2) 2))",
+      "FibSumPerm.w_order_four_recurrence": "∀ (n : Nat),   Eq (FibSumPerm.w (instHAdd.hAdd n 4))     (instHAdd.hAdd       (instHAdd.hAdd (instHAdd.hAdd (FibSumPerm.w (instHAdd.hAdd n 3)) (FibSumPerm.w (instHAdd.hAdd n 1)))         (FibSumPerm.w n))       1)",
+      "FibSumPerm.w_order_five_recurrence": "∀ (n : Nat),   Eq     (instHAdd.hAdd (instHAdd.hAdd (FibSumPerm.w (instHAdd.hAdd n 5)) (FibSumPerm.w (instHAdd.hAdd n 3)))       (FibSumPerm.w n))     (instHAdd.hAdd (instHMul.hMul 2 (FibSumPerm.w (instHAdd.hAdd n 4))) (FibSumPerm.w (instHAdd.hAdd n 2)))",
+      "FibSumPerm.fib_mod_four_add_six": "∀ (m : Nat), Eq (instHMod.hMod (Nat.fib (instHAdd.hAdd m 6)) 4) (instHMod.hMod (Nat.fib m) 4)",
+      "FibSumPerm.w_mod_four_add_twelve": "∀ (n : Nat), Eq (instHMod.hMod (FibSumPerm.w (instHAdd.hAdd n 12)) 4) (instHMod.hMod (FibSumPerm.w n) 4)",
+      "FibSumPerm.fib_add_succ": "∀ (a b : Nat),   Eq (Nat.fib (instHAdd.hAdd (instHAdd.hAdd a b) 1))     (instHAdd.hAdd (instHMul.hMul (Nat.fib (instHAdd.hAdd a 1)) (Nat.fib (instHAdd.hAdd b 1)))       (instHMul.hMul (Nat.fib a) (Nat.fib b)))",
+      "FibSumPerm.fib_two_mul_add_one": "∀ (m : Nat),   Eq (Nat.fib (instHAdd.hAdd (instHMul.hMul 2 m) 1))     (instHAdd.hAdd (instHPow.hPow (Nat.fib (instHAdd.hAdd m 1)) 2) (instHPow.hPow (Nat.fib m) 2))",
+      "FibSumPerm.fib_two_mul_add_two": "∀ (m : Nat),   Eq (Nat.fib (instHAdd.hAdd (instHMul.hMul 2 m) 2))     (instHAdd.hAdd (instHMul.hMul (Nat.fib (instHAdd.hAdd m 2)) (Nat.fib (instHAdd.hAdd m 1)))       (instHMul.hMul (Nat.fib (instHAdd.hAdd m 1)) (Nat.fib m)))",
+      "FibSumPerm.w_odd_bisection": "∀ (m : Nat),   instLENat.le 1 m →     Eq (FibSumPerm.w (instHSub.hSub (instHMul.hMul 2 m) 1))       (instHSub.hSub (instHPow.hPow (Nat.fib (instHAdd.hAdd m 1)) 2) (ite (Nat.instDvd.dvd 2 m) 1 0))",
+      "FibSumPerm.w_even_bisection": "∀ (m : Nat),   instLENat.le 1 m →     Eq (FibSumPerm.w (instHMul.hMul 2 m))       (instHSub.hSub (instHMul.hMul (Nat.fib (instHAdd.hAdd m 2)) (Nat.fib (instHAdd.hAdd m 1)))         (ite (Nat.instDvd.dvd 2 m) 1 0))",
+      "FibSumPerm.lucas_binet": "∀ (m : Nat),   Eq (FibSumPerm.lucas m).cast (instHAdd.hAdd (instHPow.hPow Real.goldenRatio m) (instHPow.hPow Real.goldenConj m))",
+      "FibSumPerm.abs_goldenConj_lt_one": "Real.instLT.lt (abs Real.goldenConj) 1",
+      "FibSumPerm.w_golden_sandwich": "∀ (n : Nat),   instLENat.le 1 n →     And (Real.instLT.lt (FibSumPerm.w n).cast (instHDiv.hDiv (instHPow.hPow Real.goldenRatio (instHAdd.hAdd n 3)) 5))       (Real.instLT.lt (instHDiv.hDiv (instHPow.hPow Real.goldenRatio (instHAdd.hAdd n 3)) 5)         (instHAdd.hAdd (FibSumPerm.w n).cast 1))",
+      "FibSumPerm.w_eq_floor_goldenRatio_div_five": "∀ (n : Nat),   instLENat.le 1 n →     Eq (FibSumPerm.w n).cast (Int.floor (instHDiv.hDiv (instHPow.hPow Real.goldenRatio (instHAdd.hAdd n 3)) 5))",
+      "FibSumPerm.w_four_way_equivalence": "∀ (n : Nat),   instLENat.le 1 n →     And (Eq (FibSumPerm.w n).cast (FibSumPerm.M4 (instHAdd.hAdd n 1)).cast)       (And (Eq (FibSumPerm.w n).cast (instHDiv.hDiv (FibSumPerm.lucas (instHAdd.hAdd n 3)).cast 5))         (And (Eq (FibSumPerm.w n).cast (Int.floor (instHDiv.hDiv (Nat.fib (instHAdd.hAdd n 3)).cast (Real.sqrt 5))))           (Eq (FibSumPerm.w n).cast             (Int.floor (instHDiv.hDiv (instHPow.hPow Real.goldenRatio (instHAdd.hAdd n 3)) 5)))))",
+      "FibSumPerm.m4Support_bounds": "∀ (k i : Nat), SetLike.instMembership.mem (FibSumPerm.m4Support k) i → And (instLENat.le 2 i) (instLENat.le i k)",
+      "FibSumPerm.m4Support_gap_four": "∀ (k i j : Nat),   SetLike.instMembership.mem (FibSumPerm.m4Support k) i →     SetLike.instMembership.mem (FibSumPerm.m4Support k) j →       Ne i j → Or (instLENat.le (instHAdd.hAdd i 4) j) (instLENat.le (instHAdd.hAdd j 4) i)",
+      "FibSumPerm.sum_fib_m4Support": "∀ (k : Nat), Eq ((FibSumPerm.m4Support k).sum Nat.fib) (FibSumPerm.M4 k)",
+      "FibSumPerm.w_zeckendorf": "∀ (n : Nat),   instLENat.le 1 n →     And (Eq ((FibSumPerm.m4Support (instHAdd.hAdd n 1)).sum Nat.fib) (FibSumPerm.w n))       (And (∀ (i : Nat), SetLike.instMembership.mem (FibSumPerm.m4Support (instHAdd.hAdd n 1)) i → instLENat.le 2 i)         (∀ (i : Nat),           SetLike.instMembership.mem (FibSumPerm.m4Support (instHAdd.hAdd n 1)) i →             ∀ (j : Nat),               SetLike.instMembership.mem (FibSumPerm.m4Support (instHAdd.hAdd n 1)) j →                 Ne i j → Or (instLENat.le (instHAdd.hAdd i 4) j) (instLENat.le (instHAdd.hAdd j 4) i)))",
+      "FibSumPerm.even_card_sub_fixed_finset": "∀ {α : Type u_1} [inst : DecidableEq α] (f : α → α),   (∀ (x : α), Eq (f (f x)) x) →     ∀ (s : Finset α),       (∀ (x : α), SetLike.instMembership.mem s x → SetLike.instMembership.mem s (f x)) →         Even (instHSub.hSub s.card (Finset.filter (fun x => Eq (f x) x) s).card)",
+      "FibSumPerm.even_card_sub_fixed_of_involutive": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (f : α → α),   (∀ (x : α), Eq (f (f x)) x) → Even (instHSub.hSub (Fintype.card α) (Fintype.card (Subtype fun x => Eq (f x) x)))",
+      "FibSumPerm.card_mod_two_eq_fixed_mod_two_of_involutive": "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (f : α → α),   (∀ (x : α), Eq (f (f x)) x) →     Eq (instHMod.hMod (Fintype.card α) 2) (instHMod.hMod (Fintype.card (Subtype fun x => Eq (f x) x)) 2)",
+      "FibSumPerm.isValidFibPerm_symm_eq_of_unique": "∀ {k : Nat},   Eq (FibSumPerm.fibPermCount k) 1 → ∀ {p : Equiv.Perm (Fin k)}, FibSumPerm.IsValidFibPerm k p → Eq (Equiv.symm p) p",
+      "FibSumPerm.isValidFibPerm_involutive_of_unique": "∀ {k : Nat},   Eq (FibSumPerm.fibPermCount k) 1 →     ∀ {p : Equiv.Perm (Fin k)},       FibSumPerm.IsValidFibPerm k p → ∀ (i : Fin k), Eq (EquivLike.toFunLike.coe p (EquivLike.toFunLike.coe p i)) i",
+      "FibSumPerm.castPerm_val": "∀ {a b : Nat} (h : Eq a b) (q : Equiv.Perm (Fin a)) (i : Fin b),   Eq (EquivLike.toFunLike.coe (FibSumPerm.castPerm h q) i).val (EquivLike.toFunLike.coe q ⟨i.val, ⋯⟩).val",
+      "FibSumPerm.castPerm_symm": "∀ {a b : Nat} (h : Eq a b) (q : Equiv.Perm (Fin a)),   Eq (Equiv.symm (FibSumPerm.castPerm h q)) (FibSumPerm.castPerm h (Equiv.symm q))",
+      "FibSumPerm.castPerm_valid": "∀ {a b : Nat} (h : Eq a b) {q : Equiv.Perm (Fin a)},   FibSumPerm.IsValidFibPerm a q → FibSumPerm.IsValidFibPerm b (FibSumPerm.castPerm h q)",
+      "FibSumPerm.extendPerm_symm": "∀ (k s : Nat) (hks : instLTNat.lt k s) (hs2k : instLENat.le s (instHMul.hMul 2 k))   (q : Equiv.Perm (Fin (instHSub.hSub (instHSub.hSub s k) 1))),   Eq (Equiv.symm (FibSumPerm.extendPerm k s hks hs2k q)) (FibSumPerm.extendPerm k s hks hs2k (Equiv.symm q))",
+      "FibSumPerm.uniqueFibPerm_valid": "∀ (n : Nat), FibSumPerm.IsValidFibPerm (FibSumPerm.w n) (FibSumPerm.uniqueFibPerm n)",
+      "FibSumPerm.uniqueFibPerm_eq_of_valid": "∀ {n : Nat},   instLENat.le 1 n →     ∀ {p : Equiv.Perm (Fin (FibSumPerm.w n))},       FibSumPerm.IsValidFibPerm (FibSumPerm.w n) p → Eq p (FibSumPerm.uniqueFibPerm n)",
+      "FibSumPerm.uniqueFibPerm_symm": "∀ (n : Nat), Eq (Equiv.symm (FibSumPerm.uniqueFibPerm n)) (FibSumPerm.uniqueFibPerm n)",
+      "FibSumPerm.uniqueFibPerm_involutive": "∀ (n : Nat) (i : Fin (FibSumPerm.w n)),   Eq (EquivLike.toFunLike.coe (FibSumPerm.uniqueFibPerm n) (EquivLike.toFunLike.coe (FibSumPerm.uniqueFibPerm n) i)) i",
+      "FibSumPerm.uniqueFibPerm_step_low": "∀ (n : Nat) (i : Fin (FibSumPerm.w (instHAdd.hAdd n 2))) (hi : instLTNat.lt i.val (FibSumPerm.w n)),   Eq (EquivLike.toFunLike.coe (FibSumPerm.uniqueFibPerm (instHAdd.hAdd n 2)) i).val     (EquivLike.toFunLike.coe (FibSumPerm.uniqueFibPerm n) ⟨i.val, hi⟩).val",
+      "FibSumPerm.uniqueFibPerm_step_high": "∀ (n : Nat) (i : Fin (FibSumPerm.w (instHAdd.hAdd n 2))),   Not (instLTNat.lt i.val (FibSumPerm.w n)) →     Eq (EquivLike.toFunLike.coe (FibSumPerm.uniqueFibPerm (instHAdd.hAdd n 2)) i).val       (instHSub.hSub (instHSub.hSub (Nat.fib (instHAdd.hAdd n 4)) 2) i.val)",
+      "FibSumPerm.uniqueFibPerm_sum_mem": "∀ (n : Nat),   instLENat.le 1 n →     ∀ (i : Fin (FibSumPerm.w n)),       Exists fun m =>         And (instLENat.le 3 m)           (And (instLENat.le m (instHAdd.hAdd n 2))             (And (Eq (instHMod.hMod m 2) (instHMod.hMod n 2))               (Eq                 (instHAdd.hAdd (instHAdd.hAdd i.val 1)                   (instHAdd.hAdd (EquivLike.toFunLike.coe (FibSumPerm.uniqueFibPerm n) i).val 1))                 (Nat.fib m))))",
+      "FibSumPerm.uniqueFibPerm_sum_achieved": "∀ (n m : Nat),   instLENat.le 3 m →     instLENat.le m (instHAdd.hAdd n 2) →       Eq (instHMod.hMod m 2) (instHMod.hMod n 2) →         Exists fun i =>           Eq             (instHAdd.hAdd (instHAdd.hAdd i.val 1)               (instHAdd.hAdd (EquivLike.toFunLike.coe (FibSumPerm.uniqueFibPerm n) i).val 1))             (Nat.fib m)",
+      "FibSumPerm.uniqueFibPerm_no_opp_parity_sum": "∀ (n m : Nat),   instLENat.le 1 n →     instLENat.le 2 m →       Ne (instHMod.hMod m 2) (instHMod.hMod n 2) →         ∀ (i : Fin (FibSumPerm.w n)),           Ne             (instHAdd.hAdd (instHAdd.hAdd i.val 1)               (instHAdd.hAdd (EquivLike.toFunLike.coe (FibSumPerm.uniqueFibPerm n) i).val 1))             (Nat.fib m)",
+      "FibSumPerm.fib_even_iff_three_dvd": "∀ (m : Nat), Iff (Even (Nat.fib m)) (Nat.instDvd.dvd 3 m)",
+      "FibSumPerm.fixedPointCount_castPerm": "∀ {a b : Nat} (h : Eq a b) (q : Equiv.Perm (Fin a)),   Eq (FibSumPerm.fixedPointCount (FibSumPerm.castPerm h q)) (FibSumPerm.fixedPointCount q)",
+      "FibSumPerm.fixedPointCount_extendPerm": "∀ {k s : Nat} (hks : instLTNat.lt k s) (hs2k : instLENat.le s (instHMul.hMul 2 k))   (q : Equiv.Perm (Fin (instHSub.hSub (instHSub.hSub s k) 1))),   Eq (FibSumPerm.fixedPointCount (FibSumPerm.extendPerm k s hks hs2k q))     (instHAdd.hAdd (FibSumPerm.fixedPointCount q) (ite (Even s) 1 0))",
+      "FibSumPerm.uniqueFibPerm_fixedPointCount_step": "∀ (n : Nat),   Eq (FibSumPerm.fixedPointCount (FibSumPerm.uniqueFibPerm (instHAdd.hAdd n 2)))     (instHAdd.hAdd (FibSumPerm.fixedPointCount (FibSumPerm.uniqueFibPerm n))       (ite (Nat.instDvd.dvd 3 (instHAdd.hAdd n 4)) 1 0))",
+      "FibSumPerm.uniqueFibPerm_fixedPointCount": "∀ (n : Nat),   instLENat.le 1 n →     Eq (FibSumPerm.fixedPointCount (FibSumPerm.uniqueFibPerm n))       (ite (Eq (instHMod.hMod n 2) 1) (instHDiv.hDiv (instHAdd.hAdd n 5) 6) (instHDiv.hDiv (instHAdd.hAdd n 2) 6))",
+      "FibSumPerm.uniqueFibPerm_fixedPointCount_add_six": "∀ (n : Nat),   instLENat.le 1 n →     Eq (FibSumPerm.fixedPointCount (FibSumPerm.uniqueFibPerm (instHAdd.hAdd n 6)))       (instHAdd.hAdd (FibSumPerm.fixedPointCount (FibSumPerm.uniqueFibPerm n)) 1)",
+      "FibSumPerm.even_w_sub_uniqueFibPerm_fixedPointCount": "∀ (n : Nat), Even (instHSub.hSub (FibSumPerm.w n) (FibSumPerm.fixedPointCount (FibSumPerm.uniqueFibPerm n)))",
+      "FibSumPerm.fibInvolCount_le_fibPermCount": "∀ (k : Nat), instLENat.le (FibSumPerm.fibInvolCount k) (FibSumPerm.fibPermCount k)",
+      "FibSumPerm.even_fibPermCount_sub_fibInvolCount": "∀ (k : Nat), Even (instHSub.hSub (FibSumPerm.fibPermCount k) (FibSumPerm.fibInvolCount k))",
+      "FibSumPerm.fibPermCount_mod_two_eq_fibInvolCount": "∀ (k : Nat), Eq (instHMod.hMod (FibSumPerm.fibPermCount k) 2) (instHMod.hMod (FibSumPerm.fibInvolCount k) 2)",
+      "FibSumPerm.extension_invol_count_ge": "∀ {k s : Nat},   FibSumPerm.IsFib s →     instLTNat.lt k s →       instLENat.le s (instHMul.hMul 2 k) →         instLENat.le (FibSumPerm.fibInvolCount (instHSub.hSub (instHSub.hSub s k) 1)) (FibSumPerm.fibInvolCount k)",
+      "FibSumPerm.fibInvolCount_zero": "Eq (FibSumPerm.fibInvolCount 0) 1",
+      "FibSumPerm.fibInvolCount_pos": "∀ (k : Nat), instLENat.le 1 (FibSumPerm.fibInvolCount k)",
+      "FibSumPerm.sum_fib_extensions_le": "∀ (k : Nat),   instLENat.le     ((Finset.filter FibSumPerm.IsFib (Finset.Ioc k (instHMul.hMul 2 k))).sum fun s =>       FibSumPerm.fibPermCount (instHSub.hSub (instHSub.hSub s k) 1))     (FibSumPerm.fibPermCount k)",
+      "FibSumPerm.two_fibs_extension_sum_le": "∀ {k s₁ s₂ : Nat},   FibSumPerm.IsFib s₁ →     FibSumPerm.IsFib s₂ →       instLTNat.lt k s₁ →         instLTNat.lt s₁ s₂ →           instLENat.le s₂ (instHMul.hMul 2 k) →             instLENat.le               (instHAdd.hAdd (FibSumPerm.fibPermCount (instHSub.hSub (instHSub.hSub s₁ k) 1))                 (FibSumPerm.fibPermCount (instHSub.hSub (instHSub.hSub s₂ k) 1)))               (FibSumPerm.fibPermCount k)",
+      "FibSumPerm.sum_fib_invol_extensions_le": "∀ (k : Nat),   instLENat.le     ((Finset.filter FibSumPerm.IsFib (Finset.Ioc k (instHMul.hMul 2 k))).sum fun s =>       FibSumPerm.fibInvolCount (instHSub.hSub (instHSub.hSub s k) 1))     (FibSumPerm.fibInvolCount k)",
+      "FibSumPerm.reflectFinset_involutive": "∀ {m : Nat} (S : Finset (Fin m)), Eq (FibSumPerm.reflectFinset (FibSumPerm.reflectFinset S)) S",
+      "FibSumPerm.peakPermFun_left_inv": "∀ (j : Nat) (hj : instLENat.le 5 j) (S : Finset (Fin (instHSub.hSub (Nat.fib (instHSub.hSub j 2)) 1)))   (i : Fin (instHSub.hSub (Nat.fib j) 1)),   Eq (FibSumPerm.peakPermFun j hj (FibSumPerm.reflectFinset S) (FibSumPerm.peakPermFun j hj S i)) i",
+      "FibSumPerm.peakPerm_valid": "∀ (j : Nat) (hj : instLENat.le 5 j) (S : Finset (Fin (instHSub.hSub (Nat.fib (instHSub.hSub j 2)) 1))),   FibSumPerm.IsValidFibPerm (instHSub.hSub (Nat.fib j) 1) (FibSumPerm.peakPerm j hj S)",
+      "FibSumPerm.peakPerm_injective": "∀ (j : Nat) (hj : instLENat.le 5 j), Function.Injective (FibSumPerm.peakPerm j hj)",
+      "FibSumPerm.fibPermCount_peak_ge_two_pow": "∀ (j : Nat),   instLENat.le 5 j →     instLENat.le (instHPow.hPow 2 (instHSub.hSub (Nat.fib (instHSub.hSub j 2)) 1))       (FibSumPerm.fibPermCount (instHSub.hSub (Nat.fib j) 1))",
+      "FibSumPerm.peakPerm_symm_of_symmetric": "∀ (j : Nat) (hj : instLENat.le 5 j) (S : Finset (Fin (instHSub.hSub (Nat.fib (instHSub.hSub j 2)) 1))),   Eq (FibSumPerm.reflectFinset S) S → Eq (Equiv.symm (FibSumPerm.peakPerm j hj S)) (FibSumPerm.peakPerm j hj S)",
+      "FibSumPerm.reflectFinset_symmetrizeHalf": "∀ (m : Nat),   instLENat.le 2 m →     ∀ (T : Finset (Fin (instHDiv.hDiv m 2))),       Eq (FibSumPerm.reflectFinset (FibSumPerm.symmetrizeHalf m T)) (FibSumPerm.symmetrizeHalf m T)",
+      "FibSumPerm.symmetrizeHalf_injective": "∀ (m : Nat), instLENat.le 2 m → Function.Injective (FibSumPerm.symmetrizeHalf m)",
+      "FibSumPerm.fibInvolCount_peak_ge_two_pow": "∀ (j : Nat),   instLENat.le 5 j →     instLENat.le (instHPow.hPow 2 (instHDiv.hDiv (Nat.fib (instHSub.hSub j 2)) 2))       (FibSumPerm.fibInvolCount (instHSub.hSub (Nat.fib j) 1))"
+    },
+    "trusted_definition_surface": [
+      "FibSumPerm.IsFib (FibSumPerm.Defs)",
+      "FibSumPerm.IsValidFibPerm (FibSumPerm.Defs)",
+      "FibSumPerm.M4 (FibSumPerm.Defs)",
+      "FibSumPerm.M4._f (FibSumPerm.Defs)",
+      "FibSumPerm.M4.match_1 (FibSumPerm.Defs)",
+      "FibSumPerm.castPerm (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.castPerm_val._proof_1 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.decidableIsFib (FibSumPerm.Defs)",
+      "FibSumPerm.decidableIsFib._proof_1 (FibSumPerm.Defs)",
+      "FibSumPerm.decidableIsValidFibPerm (FibSumPerm.Defs)",
+      "FibSumPerm.extendPerm (FibSumPerm.StepLemma)",
+      "FibSumPerm.extendPerm._proof_3 (FibSumPerm.StepLemma)",
+      "FibSumPerm.extendPerm._proof_4 (FibSumPerm.StepLemma)",
+      "FibSumPerm.extendPermFun (FibSumPerm.StepLemma)",
+      "FibSumPerm.extendPermFun._proof_2 (FibSumPerm.StepLemma)",
+      "FibSumPerm.extendPermFun._proof_4 (FibSumPerm.StepLemma)",
+      "FibSumPerm.extendPerm_last._proof_2 (FibSumPerm.StepLemma)",
+      "FibSumPerm.fibInvolCount (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.fibPermCount (FibSumPerm.Defs)",
+      "FibSumPerm.fixedPointCount (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.lucas (FibSumPerm.Defs)",
+      "FibSumPerm.lucas._f (FibSumPerm.Defs)",
+      "FibSumPerm.lucas.match_1 (FibSumPerm.Defs)",
+      "FibSumPerm.m4Support (FibSumPerm.SequenceFormulas)",
+      "FibSumPerm.m4Support._f (FibSumPerm.SequenceFormulas)",
+      "FibSumPerm.m4Support.match_1 (FibSumPerm.SequenceFormulas)",
+      "FibSumPerm.peakPerm (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.peakPerm._proof_1 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.peakPermFun (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.peakPermFun._proof_10 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.peakPermFun._proof_12 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.peakPermFun._proof_2 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.peakPermFun._proof_4 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.peakPermFun._proof_6 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.peakPermFun._proof_8 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.reflectFinset (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.reflectFinset._proof_2 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.symmetrizeHalf (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.uniqueFibPerm (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.uniqueFibPerm._f (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.uniqueFibPerm._proof_4 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.uniqueFibPerm._proof_6 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.uniqueFibPerm._proof_8 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.uniqueFibPerm.match_1 (FibSumPerm.StructureAndCounts)",
+      "FibSumPerm.w (FibSumPerm.Defs)",
+      "FibSumPerm.w._f (FibSumPerm.Defs)",
+      "FibSumPerm.w.match_1 (FibSumPerm.Defs)"
+    ],
+    "custom_definition_count": 47,
+    "spec_comparator_checked": 17,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "FibSumPermChallenge.hajnal_conjecture_1": "∀ (k : ℕ), 1 ≤ k → (FibSumPermChallenge.fibPermCount k = 1 ↔ ∃ (n : ℕ), 1 ≤ n ∧ k = FibSumPermChallenge.w n)",
+      "FibSumPermChallenge.hajnal_conjecture_1_M4": "∀ (k : ℕ), 1 ≤ k → (FibSumPermChallenge.fibPermCount k = 1 ↔ ∃ (l : ℕ), 2 ≤ l ∧ k = FibSumPermChallenge.M4 l)",
+      "FibSumPermChallenge.M4_eq_w": "∀ (n : ℕ), 1 ≤ n → FibSumPermChallenge.M4 (n + 1) = FibSumPermChallenge.w n",
+      "FibSumPermChallenge.extension_count_ge": "∀ (k s : ℕ), FibSumPermChallenge.IsFib s → k < s → s ≤ 2 * k → FibSumPermChallenge.fibPermCount (s - k - 1) ≤ FibSumPermChallenge.fibPermCount k",
+      "FibSumPermChallenge.step_lemma": "∀ (j k t : ℕ), 3 ≤ j → Nat.fib (j + 2) ≤ k → 2 * k < Nat.fib (j + 3) + Nat.fib (j + 2) → t = Nat.fib (j + 3) - 1 - k → 1 ≤ t → Nat.fib (j + 1) ≤ 2 * t → 2 * t < Nat.fib (j + 2) → FibSumPermChallenge.fibPermCount t = 1 → (∀ (q : Equiv.Perm (Fin t)), FibSumPermChallenge.IsValidFibPerm t q → ∀ (i : Fin t), ↑i + 1 + (↑(q i) + 1) ≠ Nat.fib j) → FibSumPermChallenge.fibPermCount k = 1 ∧ ∀ (p : Equiv.Perm (Fin k)), FibSumPermChallenge.IsValidFibPerm k p → ∀ (i : Fin k), ↑i + 1 + (↑(p i) + 1) ≠ Nat.fib (j + 2)",
+      "FibSumPermChallenge.layman_unique_strong": "∀ (n : ℕ), 1 ≤ n → FibSumPermChallenge.fibPermCount (FibSumPermChallenge.w n) = 1 ∧ ∀ (p : Equiv.Perm (Fin (FibSumPermChallenge.w n))), FibSumPermChallenge.IsValidFibPerm (FibSumPermChallenge.w n) p → ∀ (i : Fin (FibSumPermChallenge.w n)), ↑i + 1 + (↑(p i) + 1) ≠ Nat.fib (n + 1)",
+      "FibSumPermChallenge.layman_unique_if": "∀ (n : ℕ), 1 ≤ n → FibSumPermChallenge.fibPermCount (FibSumPermChallenge.w n) = 1",
+      "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5": "∀ (n : ℕ), 1 ≤ n → ↑(FibSumPermChallenge.w n) = ⌊↑(Nat.fib (n + 3)) / √5⌋"
+    },
+    "statement_sha256": {
+      "FibSumPermChallenge.hajnal_conjecture_1": "c29c09b7e37839362a9b63529a319f3050095e2dd308167562ec40c4de4d542e",
+      "FibSumPermChallenge.hajnal_conjecture_1_M4": "452ec903d4e09a68438d725b8c0bbcd02f7c07442ff77a42c4cc5f693efa0de5",
+      "FibSumPermChallenge.M4_eq_w": "a84908dc7d79e0bf06d13d720a88476d467f2198352c52b9f9aa33fbb90c442a",
+      "FibSumPermChallenge.extension_count_ge": "9eaea6a9cf71a6ddb20886493630eb93d37e5157186dbf711efbacc12d2133dd",
+      "FibSumPermChallenge.step_lemma": "116084c0c8066103e79c9f89a63e561265f428c4d500641411c48364cf0f97fd",
+      "FibSumPermChallenge.layman_unique_strong": "e5c211e3deb91869e7052fe48233fbd43971543349d20f94d1d03e0ff1579267",
+      "FibSumPermChallenge.layman_unique_if": "55692b40595a0f44c21a30d65f66161a0c06df809944bdb48cc424035d6c9c48",
+      "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5": "24c1d5c5e406bccdd80a4d2cb3c6e51900b72b5b66d25c69c4bb41a27bce5656"
+    },
+    "binders": {
+      "FibSumPermChallenge.hajnal_conjecture_1": 2,
+      "FibSumPermChallenge.hajnal_conjecture_1_M4": 2,
+      "FibSumPermChallenge.M4_eq_w": 2,
+      "FibSumPermChallenge.extension_count_ge": 5,
+      "FibSumPermChallenge.step_lemma": 12,
+      "FibSumPermChallenge.layman_unique_strong": 2,
+      "FibSumPermChallenge.layman_unique_if": 2,
+      "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5": 2
+    },
+    "nonvacuity": {
+      "FibSumPermChallenge.hajnal_conjecture_1": "∃ (k : ℕ) (_ : 1 ≤ k), True",
+      "FibSumPermChallenge.hajnal_conjecture_1_M4": "∃ (k : ℕ) (_ : 1 ≤ k), True",
+      "FibSumPermChallenge.M4_eq_w": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "FibSumPermChallenge.extension_count_ge": "∃ (k : ℕ) (s : ℕ) (_ : FibSumPermChallenge.IsFib s) (_ : k < s) (_ : s ≤ 2 * k), True",
+      "FibSumPermChallenge.step_lemma": "∃ (j : ℕ) (k : ℕ) (t : ℕ) (_ : 3 ≤ j) (_ : Nat.fib (j + 2) ≤ k) (_ : 2 * k < Nat.fib (j + 3) + Nat.fib (j + 2)) (_ : t = Nat.fib (j + 3) - 1 - k) (_ : 1 ≤ t) (_ : Nat.fib (j + 1) ≤ 2 * t) (_ : 2 * t < Nat.fib (j + 2)) (_ : FibSumPermChallenge.fibPermCount t = 1) (_ : ∀ (q : Equiv.Perm (Fin t)), FibSumPermChallenge.IsValidFibPerm t q → ∀ (i : Fin t), ↑i + 1 + (↑(q i) + 1) ≠ Nat.fib j), True",
+      "FibSumPermChallenge.layman_unique_strong": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "FibSumPermChallenge.layman_unique_if": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5": "∃ (n : ℕ) (_ : 1 ≤ n), True"
+    },
+    "witnesses": {
+      "FibSumPermChallenge.M4_eq_w": [
+        "FibSumPermSanity.nonvac_pos_nat"
+      ],
+      "FibSumPermChallenge.extension_count_ge": [
+        "FibSumPermSanity.nonvac_extension_count_ge"
+      ],
+      "FibSumPermChallenge.hajnal_conjecture_1": [
+        "FibSumPermSanity.nonvac_pos_nat"
+      ],
+      "FibSumPermChallenge.hajnal_conjecture_1_M4": [
+        "FibSumPermSanity.nonvac_pos_nat"
+      ],
+      "FibSumPermChallenge.layman_unique_if": [
+        "FibSumPermSanity.nonvac_pos_nat"
+      ],
+      "FibSumPermChallenge.layman_unique_strong": [
+        "FibSumPermSanity.nonvac_pos_nat"
+      ],
+      "FibSumPermChallenge.step_lemma": [
+        "FibSumPermSanity.nonvac_step_lemma"
+      ],
+      "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5": [
+        "FibSumPermSanity.nonvac_pos_nat"
+      ]
+    },
+    "surface": [
+      "FibSumPermChallenge.w",
+      "FibSumPermChallenge.fibPermCount",
+      "FibSumPermChallenge.IsValidFibPerm",
+      "FibSumPermChallenge.IsFib",
+      "FibSumPermChallenge.M4"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "FibSumPermChallenge.extension_count_ge",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "FibSumPermChallenge.step_lemma",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+        "details": [
+          "Real.sqrt"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibSumPerm.M4"
+        ],
+        "name": "FibSumPermSanity.M4_pos",
+        "statement": "FibSumPerm.M4 4 = 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibSumPerm.IsFib"
+        ],
+        "name": "FibSumPermSanity.isFib_pos",
+        "statement": "FibSumPerm.IsFib 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibSumPerm.fibPermCount",
+          "FibSumPerm.IsValidFibPerm"
+        ],
+        "name": "FibSumPermSanity.nonvac_step_lemma",
+        "statement": "∃ (j : ℕ) (k : ℕ) (t : ℕ) (_ : 3 ≤ j) (_ : Nat.fib (j + 2) ≤ k) (_ : 2 * k < Nat.fib (j + 3) + Nat.fib (j + 2)) (_ : t = Nat.fib (j + 3) - 1 - k) (_ : 1 ≤ t) (_ : Nat.fib (j + 1) ≤ 2 * t) (_ : 2 * t < Nat.fib (j + 2)) (_ : FibSumPerm.fibPermCount t = 1) (_ : ∀ (q : Equiv.Perm (Fin t)), FibSumPerm.IsValidFibPerm t q → ∀ (i : Fin t), ↑i + 1 + (↑(q i) + 1) ≠ Nat.fib j), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "FibSumPerm.M4"
+        ],
+        "name": "FibSumPermSanity.M4_neg",
+        "statement": "FibSumPerm.M4 4 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "FibSumPerm.fibPermCount"
+        ],
+        "name": "FibSumPermSanity.fibPermCount_neg",
+        "statement": "FibSumPerm.fibPermCount 1 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "FibSumPerm.w"
+        ],
+        "name": "FibSumPermSanity.w_neg",
+        "statement": "FibSumPerm.w 3 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibSumPerm.fibPermCount"
+        ],
+        "name": "FibSumPermSanity.fibPermCount_pos",
+        "statement": "FibSumPerm.fibPermCount 1 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "FibSumPermSanity.nonvac_pos_nat",
+        "statement": "∃ (k : ℕ) (_ : 1 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "FibSumPerm.IsValidFibPerm"
+        ],
+        "name": "FibSumPermSanity.isValidFibPerm_neg",
+        "statement": "¬FibSumPerm.IsValidFibPerm 2 (Equiv.refl (Fin 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibSumPerm.IsValidFibPerm"
+        ],
+        "name": "FibSumPermSanity.isValidFibPerm_pos",
+        "statement": "FibSumPerm.IsValidFibPerm 1 (Equiv.refl (Fin 1))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibSumPerm.IsFib"
+        ],
+        "name": "FibSumPermSanity.nonvac_extension_count_ge",
+        "statement": "∃ (k : ℕ) (s : ℕ) (_ : FibSumPerm.IsFib s) (_ : k < s) (_ : s ≤ 2 * k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "FibSumPerm.IsFib"
+        ],
+        "name": "FibSumPermSanity.isFib_neg",
+        "statement": "¬FibSumPerm.IsFib 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibSumPerm.w"
+        ],
+        "name": "FibSumPermSanity.w_pos",
+        "statement": "FibSumPerm.w 3 = 3"
+      }
+    ]
+  },
+  "target": "FibSumPerm",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "FibSumPerm/Sanity.lean",
+  "source_files": 8,
+  "sources_sha256": "e53c3cc21f6fe3673f1ef96b1536c3cf671ed92f7150906b06a6ee42d0387f82",
+  "per_file_sha256": {
+    "FibSumPerm.lean": "3c45f8b7bbf94aea21b38ca2b3d4346c4b2566b865ca1ee730c22bff9d862f76",
+    "FibSumPerm/Defs.lean": "5aea2f625a5f3fb0c7b6db1a5c15347d9f785ac6cb6628665d0dafebfae1dc99",
+    "FibSumPerm/Main.lean": "96a0e0869bc5e54fd1664df6317815e0f12cbd35ba46f0ee99837be576e7f8d2",
+    "FibSumPerm/Sanity.lean": "b9807aebab47b65b77312fd365cfc1a0bf317f92ca4c198090df12057c958a06",
+    "FibSumPerm/SequenceFormulas.lean": "bf3924b4e2c83e15803f80f7b7d9df02e8c8576491cf26efe50e3fb81f83c87e",
+    "FibSumPerm/StepLemma.lean": "0c155679c984ab7ecb01f16d261b25c039b5a58555f22abc730801d95999553e",
+    "FibSumPerm/StructureAndCounts.lean": "051f14450503a56180356ae526242eaf5856afd458a73ecc70c0d3b0690d2e6f",
+    "FibSumPerm/Verify.lean": "b6dfa295d209af71d99a105b325e43a90e604fef90fbc3f92b55462cdcefcfee"
+  },
+  "inputs_sha256": {
+    "FibSumPerm/Verify.lean": "b6dfa295d209af71d99a105b325e43a90e604fef90fbc3f92b55462cdcefcfee",
+    "FibSumPerm.lean": "3c45f8b7bbf94aea21b38ca2b3d4346c4b2566b865ca1ee730c22bff9d862f76",
+    "FibSumPerm/Defs.lean": "5aea2f625a5f3fb0c7b6db1a5c15347d9f785ac6cb6628665d0dafebfae1dc99",
+    "FibSumPerm/Main.lean": "96a0e0869bc5e54fd1664df6317815e0f12cbd35ba46f0ee99837be576e7f8d2",
+    "FibSumPerm/SequenceFormulas.lean": "bf3924b4e2c83e15803f80f7b7d9df02e8c8576491cf26efe50e3fb81f83c87e",
+    "FibSumPerm/StepLemma.lean": "0c155679c984ab7ecb01f16d261b25c039b5a58555f22abc730801d95999553e",
+    "FibSumPerm/StructureAndCounts.lean": "051f14450503a56180356ae526242eaf5856afd458a73ecc70c0d3b0690d2e6f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "013df1b5e0ddf78b0327e92d6a605e2dc7c0f8075a81ca5eb759a193cc9e1020"
+  },
+  "per_file_code_signatures": {
+    "FibSumPerm.lean": {
+      "code_sha256": "b7d1add2320d8121ced8d1505c433683c10697350501285c3ffac0e5008a5d02",
+      "code_lines": 6,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibSumPerm/Defs.lean": {
+      "code_sha256": "f0399e50843dcb418330bc1075e5adff8e033d43414ea8bba3e04e789a9f4e25",
+      "code_lines": 270,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibSumPerm/Main.lean": {
+      "code_sha256": "f7aefea019496646801c8ad0a3141d5099b034e715f214e7814d6a085ec45b07",
+      "code_lines": 523,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "mod_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "mod_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "mod_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          502,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibSumPerm/Sanity.lean": {
+      "code_sha256": "0354a161db4b805effb94bc30204bc30c7d08d864b58cb3f60056f1c0d30d1a8",
+      "code_lines": 49,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibSumPerm/SequenceFormulas.lean": {
+      "code_sha256": "c327e1f87624eb2332e303ef00720160daa8ea22227a01334c024cc111627be8",
+      "code_lines": 304,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "mod_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "mod_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "mod_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibSumPerm/StepLemma.lean": {
+      "code_sha256": "a1438954540e001e3327bc632d97578732b6a7ac88a38983441994e9a3085565",
+      "code_lines": 394,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibSumPerm/StructureAndCounts.lean": {
+      "code_sha256": "5687078e45e5c229d9a8279f4336fe6a7609ab6a8b4f669e3d8f8b6f63b53c24",
+      "code_lines": 895,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "mod_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "mod_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "mod_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          319,
+          false,
+          "decl_doc"
+        ],
+        [
+          321,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "decl_doc"
+        ],
+        [
+          410,
+          false,
+          "decl_doc"
+        ],
+        [
+          417,
+          false,
+          "decl_doc"
+        ],
+        [
+          457,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "mod_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ],
+        [
+          469,
+          false,
+          "decl_doc"
+        ],
+        [
+          475,
+          false,
+          "decl_doc"
+        ],
+        [
+          493,
+          false,
+          "decl_doc"
+        ],
+        [
+          499,
+          false,
+          "decl_doc"
+        ],
+        [
+          509,
+          false,
+          "decl_doc"
+        ],
+        [
+          517,
+          false,
+          "decl_doc"
+        ],
+        [
+          537,
+          false,
+          "mod_doc"
+        ],
+        [
+          537,
+          false,
+          "decl_doc"
+        ],
+        [
+          567,
+          false,
+          "decl_doc"
+        ],
+        [
+          585,
+          false,
+          "decl_doc"
+        ],
+        [
+          618,
+          false,
+          "mod_doc"
+        ],
+        [
+          618,
+          false,
+          "decl_doc"
+        ],
+        [
+          645,
+          false,
+          "decl_doc"
+        ],
+        [
+          661,
+          false,
+          "decl_doc"
+        ],
+        [
+          663,
+          false,
+          "decl_doc"
+        ],
+        [
+          670,
+          false,
+          "decl_doc"
+        ],
+        [
+          742,
+          false,
+          "decl_doc"
+        ],
+        [
+          751,
+          false,
+          "decl_doc"
+        ],
+        [
+          782,
+          false,
+          "decl_doc"
+        ],
+        [
+          800,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "decl_doc"
+        ],
+        [
+          817,
+          false,
+          "decl_doc"
+        ],
+        [
+          821,
+          false,
+          "decl_doc"
+        ],
+        [
+          852,
+          false,
+          "decl_doc"
+        ],
+        [
+          877,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibSumPerm/Verify.lean": {
+      "code_sha256": "fcd9fb477d8e9ce6fba6468ca7636f9ecde0bb57acb54516a8654ebcb4c09547",
+      "code_lines": 114,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "013df1b5e0ddf78b0327e92d6a605e2dc7c0f8075a81ca5eb759a193cc9e1020",
+    "lakefile.toml": "3557d365f52bc300ca94815a95d72061cedf5bd11b3e5c1f406eaec296570fac"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "FibSumPermSanity.isFib_pos",
+      "FibSumPermSanity.isFib_neg",
+      "FibSumPermSanity.isValidFibPerm_pos",
+      "FibSumPermSanity.isValidFibPerm_neg",
+      "FibSumPermSanity.fibPermCount_pos",
+      "FibSumPermSanity.fibPermCount_neg",
+      "FibSumPermSanity.w_pos",
+      "FibSumPermSanity.w_neg",
+      "FibSumPermSanity.M4_pos",
+      "FibSumPermSanity.M4_neg",
+      "FibSumPermSanity.nonvac_pos_nat",
+      "FibSumPermSanity.nonvac_extension_count_ge",
+      "FibSumPermSanity.nonvac_step_lemma"
+    ],
+    "nonvacuous_witnesses": 3,
+    "positive_tests": 5,
+    "negative_tests": 5,
+    "errors": []
+  },
+  "reader_copy_rewrites": {
+    "lake-manifest.json": {
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "reader_sha256": "013df1b5e0ddf78b0327e92d6a605e2dc7c0f8075a81ca5eb759a193cc9e1020",
+      "reason": "manifest-name-sync"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "e53c3cc21f6fe3673f1ef96b1536c3cf671ed92f7150906b06a6ee42d0387f82",
+  "claims": [
+    {
+      "claim_id": "thm_hajnal",
+      "informal_statement": "For every integer $k \\ge 1$, $a(k) = 1$ if and only if there exists an integer $n \\ge 1$ such that $k = w_n$.",
+      "lean_theorem": "FibSumPermChallenge.hajnal_conjecture_1",
+      "lean_statement_sha256": "c29c09b7e37839362a9b63529a319f3050095e2dd308167562ec40c4de4d542e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "FibSumPermSanity.nonvac_pos_nat"
+    },
+    {
+      "claim_id": "cor_hajnal_m4",
+      "informal_statement": "For every integer $k \\ge 1$, $a(k) = 1$ if and only if there exists an integer $\\ell \\ge 2$ such that $k = M_4(\\ell)$.",
+      "lean_theorem": "FibSumPermChallenge.hajnal_conjecture_1_M4",
+      "lean_statement_sha256": "452ec903d4e09a68438d725b8c0bbcd02f7c07442ff77a42c4cc5f693efa0de5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "FibSumPermSanity.nonvac_pos_nat"
+    },
+    {
+      "claim_id": "prop_m4_eq_w",
+      "informal_statement": "For every integer $n \\ge 1$, $M_4(n + 1) = w_n$.",
+      "lean_theorem": "FibSumPermChallenge.M4_eq_w",
+      "lean_statement_sha256": "a84908dc7d79e0bf06d13d720a88476d467f2198352c52b9f9aa33fbb90c442a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "FibSumPermSanity.nonvac_pos_nat"
+    },
+    {
+      "claim_id": "prop_extension",
+      "informal_statement": "Whenever $s$ is a positive Fibonacci number satisfying $k < s \\le 2k$, we have $a(s - k - 1) \\le a(k)$.",
+      "lean_theorem": "FibSumPermChallenge.extension_count_ge",
+      "lean_statement_sha256": "9eaea6a9cf71a6ddb20886493630eb93d37e5157186dbf711efbacc12d2133dd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "FibSumPermSanity.nonvac_extension_count_ge"
+    },
+    {
+      "claim_id": "thm_step",
+      "informal_statement": "Let $j \\ge 3$ and set $I := F_j$, $H := F_{j+1}$, $G := F_{j+2}$, and $F := F_{j+3}$. Suppose integers $k, t \\ge 1$ satisfy\n\n$$G \\le k, \\quad 2k < F + G, \\quad t = F - 1 - k, \\quad H \\le 2t < G.$$\n\nIf $a(t) = 1$ and every valid permutation of $[t]$ uses no sum equal to $I$, then $a(k) = 1$ and every valid permutation of $[k]$ uses no sum equal to $G$.",
+      "lean_theorem": "FibSumPermChallenge.step_lemma",
+      "lean_statement_sha256": "116084c0c8066103e79c9f89a63e561265f428c4d500641411c48364cf0f97fd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "FibSumPermSanity.nonvac_step_lemma"
+    },
+    {
+      "claim_id": "thm_strong",
+      "informal_statement": "For every integer $n \\ge 1$, $a(w_n) = 1$ and every valid permutation $\\pi$ of $[w_n]$ satisfies $i + \\pi(i) \\ne F_{n+1}$ for all $i \\in [w_n]$.",
+      "lean_theorem": "FibSumPermChallenge.layman_unique_strong",
+      "lean_statement_sha256": "e5c211e3deb91869e7052fe48233fbd43971543349d20f94d1d03e0ff1579267",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "FibSumPermSanity.nonvac_pos_nat"
+    },
+    {
+      "claim_id": "layman_unique_if",
+      "informal_statement": "For every integer $n \\ge 1$, $a(w_n) = 1$.",
+      "lean_theorem": "FibSumPermChallenge.layman_unique_if",
+      "lean_statement_sha256": "55692b40595a0f44c21a30d65f66161a0c06df809944bdb48cc424035d6c9c48",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "FibSumPermSanity.nonvac_pos_nat"
+    },
+    {
+      "claim_id": "thm_floor",
+      "informal_statement": "For every integer $n \\ge 1$,\n\n$$w_n = \\left\\lfloor \\frac{F_{n+3}}{\\sqrt{5}} \\right\\rfloor.$$",
+      "lean_theorem": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+      "lean_statement_sha256": "24c1d5c5e406bccdd80a4d2cb3c6e51900b72b5b66d25c69c4bb41a27bce5656",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "FibSumPermSanity.nonvac_pos_nat"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FibSumPermChallenge.extension_count_ge",
+      "justification": "The only Nat subtraction is s - k - 1 = (s - k) - 1. The hypothesis k < s gives s - k >= 1 exactly, so (s - k) - 1 = s - k - 1 >= 0 with no truncation for every admitted (k, s). The statement therefore means a(s - k - 1) <= a(k) with true integer subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FibSumPermChallenge.step_lemma",
+      "justification": "The only Nat subtraction is t = (F_{j+3} - 1) - k. F_{j+3} >= 1, so F_{j+3} - 1 is exact. If F_{j+3} - 1 < k the truncated value would be 0, but the hypothesis 1 <= t rules that out, so every admitted (j, k, t) has t = F_{j+3} - 1 - k as a true integer. Truncation can add no instance to the hypothesis set, so the theorem is neither strengthened nor weakened relative to the informal claim ledger."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+      "justification": "The division is real division (HDiv.hDiv at Real) of (F_{n+3} : Real) by Real.sqrt 5. The divisor is sqrt 5 > 0 (about 2.236), never zero, so Lean x / 0 = 0 junk never applies; no Nat or Int division occurs. The quotient is exactly F_{n+3}/sqrt 5."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+      "justification": "Real.sqrt returns 0 on negative inputs; here it is applied only to the literal 5 >= 0, where Real.sqrt 5 is the genuine positive square root. No junk value can occur."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FibSumPermChallenge.w",
+      "justification": "The only Nat subtraction is in the recursive clause w (n + 3) = (Nat.fib (n + 5) - w (n + 1)) - 1 (Challenge.lean:57). Bound: w m + 1 <= F_{m+2} for every m >= 1. Base cases: w 1 + 1 = 2 = F_3 and w 2 + 1 = 3 = F_4. For m >= 3, the truncated value (F_{m+2} - w (m - 2)) - 1 is at most F_{m+2} - 1 by Nat subtraction semantics, because F_{m+2} >= 1. This bound uses no induction hypothesis and no assumption that the subtraction is exact. Taking m = n + 1 gives w (n + 1) + 1 <= F_{n+3} < F_{n+5} for every n >= 0 (F_{n+5} = F_{n+4} + F_{n+3} and F_{n+4} >= 1). So F_{n+5} - w (n + 1) >= F_{n+4} + 1 >= 2: the first subtraction is exact and leaves at least 2, and the second subtraction (- 1) is exact too. Hence w satisfies the informal claim ledger integer recursion w_{n+3} = F_{n+5} - w_{n+1} - 1 at every n, with no truncation. Checked numerically for 0 <= n < 370: the bound holds and F_{n+5} - w_{n+1} - 1 >= 3."
+    }
+  ]
+}

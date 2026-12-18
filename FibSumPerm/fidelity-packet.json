@@ -1,0 +1,158 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "FibSumPermChallenge.IsFib",
+      "type": "ℕ → Prop",
+      "value": "fun (m : ℕ) => 0 < m ∧ ∃ (j : ℕ), Nat.fib j = m"
+    },
+    {
+      "kind": "def",
+      "name": "FibSumPermChallenge.IsValidFibPerm",
+      "type": "(k : ℕ) → Equiv.Perm (Fin k) → Prop",
+      "value": "fun (k : ℕ) (p : Equiv.Perm (Fin k)) => ∀ (i : Fin k), FibSumPermChallenge.IsFib (↑i + 1 + (↑(p i) + 1))",
+      "value_typed": "fun (k : ℕ) (p : Equiv.Perm (Fin k)) =>\n  ∀ (i : Fin k), FibSumPermChallenge.IsFib ((↑i : ℕ) + 1 + ((↑((p : Fin k → Fin k) i) : ℕ) + 1))"
+    },
+    {
+      "equations": [
+        {
+          "name": "FibSumPermChallenge.M4.eq_1",
+          "statement": "FibSumPermChallenge.M4 0 = 0"
+        },
+        {
+          "name": "FibSumPermChallenge.M4.eq_2",
+          "statement": "FibSumPermChallenge.M4 1 = 0"
+        },
+        {
+          "name": "FibSumPermChallenge.M4.eq_3",
+          "statement": "FibSumPermChallenge.M4 2 = Nat.fib 2"
+        },
+        {
+          "name": "FibSumPermChallenge.M4.eq_4",
+          "statement": "FibSumPermChallenge.M4 3 = Nat.fib 3"
+        },
+        {
+          "name": "FibSumPermChallenge.M4.eq_5",
+          "statement": "∀ (k : ℕ), FibSumPermChallenge.M4 k.succ.succ.succ.succ = Nat.fib (k + 4) + FibSumPermChallenge.M4 k"
+        }
+      ],
+      "kind": "def",
+      "name": "FibSumPermChallenge.M4",
+      "type": "ℕ → ℕ",
+      "value": "fun (x : ℕ) => Nat.brecOn x FibSumPermChallenge.M4._f"
+    },
+    {
+      "kind": "def",
+      "name": "FibSumPermChallenge.fibPermCount",
+      "type": "ℕ → ℕ",
+      "value": "fun (k : ℕ) => Fintype.card { p : Equiv.Perm (Fin k) // FibSumPermChallenge.IsValidFibPerm k p }"
+    },
+    {
+      "equations": [
+        {
+          "name": "FibSumPermChallenge.w.eq_1",
+          "statement": "FibSumPermChallenge.w 0 = 0"
+        },
+        {
+          "name": "FibSumPermChallenge.w.eq_2",
+          "statement": "FibSumPermChallenge.w 1 = 1"
+        },
+        {
+          "name": "FibSumPermChallenge.w.eq_3",
+          "statement": "FibSumPermChallenge.w 2 = 2"
+        },
+        {
+          "name": "FibSumPermChallenge.w.eq_4",
+          "statement": "∀ (n : ℕ), FibSumPermChallenge.w n.succ.succ.succ = Nat.fib (n + 5) - FibSumPermChallenge.w (n + 1) - 1"
+        }
+      ],
+      "kind": "def",
+      "name": "FibSumPermChallenge.w",
+      "type": "ℕ → ℕ",
+      "value": "fun (x : ℕ) => Nat.brecOn x FibSumPermChallenge.w._f"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "FibSumPermChallenge.extension_count_ge",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "FibSumPermChallenge.step_lemma",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "FibSumPermChallenge.M4_eq_w",
+      "statement": "∀ (n : ℕ), 1 ≤ n → FibSumPermChallenge.M4 (n + 1) = FibSumPermChallenge.w n",
+      "statement_sha256": "a84908dc7d79e0bf06d13d720a88476d467f2198352c52b9f9aa33fbb90c442a"
+    },
+    {
+      "name": "FibSumPermChallenge.extension_count_ge",
+      "statement": "∀ (k s : ℕ), FibSumPermChallenge.IsFib s → k < s → s ≤ 2 * k → FibSumPermChallenge.fibPermCount (s - k - 1) ≤ FibSumPermChallenge.fibPermCount k",
+      "statement_sha256": "9eaea6a9cf71a6ddb20886493630eb93d37e5157186dbf711efbacc12d2133dd"
+    },
+    {
+      "name": "FibSumPermChallenge.hajnal_conjecture_1",
+      "statement": "∀ (k : ℕ), 1 ≤ k → (FibSumPermChallenge.fibPermCount k = 1 ↔ ∃ (n : ℕ), 1 ≤ n ∧ k = FibSumPermChallenge.w n)",
+      "statement_sha256": "c29c09b7e37839362a9b63529a319f3050095e2dd308167562ec40c4de4d542e"
+    },
+    {
+      "name": "FibSumPermChallenge.hajnal_conjecture_1_M4",
+      "statement": "∀ (k : ℕ), 1 ≤ k → (FibSumPermChallenge.fibPermCount k = 1 ↔ ∃ (l : ℕ), 2 ≤ l ∧ k = FibSumPermChallenge.M4 l)",
+      "statement_sha256": "452ec903d4e09a68438d725b8c0bbcd02f7c07442ff77a42c4cc5f693efa0de5"
+    },
+    {
+      "name": "FibSumPermChallenge.layman_unique_if",
+      "statement": "∀ (n : ℕ), 1 ≤ n → FibSumPermChallenge.fibPermCount (FibSumPermChallenge.w n) = 1",
+      "statement_sha256": "55692b40595a0f44c21a30d65f66161a0c06df809944bdb48cc424035d6c9c48"
+    },
+    {
+      "name": "FibSumPermChallenge.layman_unique_strong",
+      "statement": "∀ (n : ℕ), 1 ≤ n → FibSumPermChallenge.fibPermCount (FibSumPermChallenge.w n) = 1 ∧ ∀ (p : Equiv.Perm (Fin (FibSumPermChallenge.w n))), FibSumPermChallenge.IsValidFibPerm (FibSumPermChallenge.w n) p → ∀ (i : Fin (FibSumPermChallenge.w n)), ↑i + 1 + (↑(p i) + 1) ≠ Nat.fib (n + 1)",
+      "statement_sha256": "e5c211e3deb91869e7052fe48233fbd43971543349d20f94d1d03e0ff1579267",
+      "statement_typed": "∀ (n : ℕ), 1 ≤ n → FibSumPermChallenge.fibPermCount (FibSumPermChallenge.w n) = 1 ∧ ∀ (p : Equiv.Perm (Fin (FibSumPermChallenge.w n))), FibSumPermChallenge.IsValidFibPerm (FibSumPermChallenge.w n) p → ∀ (i : Fin (FibSumPermChallenge.w n)), (↑i : ℕ) + 1 + ((↑((p : Fin (FibSumPermChallenge.w n) → Fin (FibSumPermChallenge.w n)) i) : ℕ) + 1) ≠ Nat.fib (n + 1)"
+    },
+    {
+      "name": "FibSumPermChallenge.step_lemma",
+      "statement": "∀ (j k t : ℕ), 3 ≤ j → Nat.fib (j + 2) ≤ k → 2 * k < Nat.fib (j + 3) + Nat.fib (j + 2) → t = Nat.fib (j + 3) - 1 - k → 1 ≤ t → Nat.fib (j + 1) ≤ 2 * t → 2 * t < Nat.fib (j + 2) → FibSumPermChallenge.fibPermCount t = 1 → (∀ (q : Equiv.Perm (Fin t)), FibSumPermChallenge.IsValidFibPerm t q → ∀ (i : Fin t), ↑i + 1 + (↑(q i) + 1) ≠ Nat.fib j) → FibSumPermChallenge.fibPermCount k = 1 ∧ ∀ (p : Equiv.Perm (Fin k)), FibSumPermChallenge.IsValidFibPerm k p → ∀ (i : Fin k), ↑i + 1 + (↑(p i) + 1) ≠ Nat.fib (j + 2)",
+      "statement_sha256": "116084c0c8066103e79c9f89a63e561265f428c4d500641411c48364cf0f97fd",
+      "statement_typed": "∀ (j k t : ℕ), 3 ≤ j → Nat.fib (j + 2) ≤ k → 2 * k < Nat.fib (j + 3) + Nat.fib (j + 2) → t = Nat.fib (j + 3) - 1 - k → 1 ≤ t → Nat.fib (j + 1) ≤ 2 * t → 2 * t < Nat.fib (j + 2) → FibSumPermChallenge.fibPermCount t = 1 → (∀ (q : Equiv.Perm (Fin t)), FibSumPermChallenge.IsValidFibPerm t q → ∀ (i : Fin t), (↑i : ℕ) + 1 + ((↑((q : Fin t → Fin t) i) : ℕ) + 1) ≠ Nat.fib j) → FibSumPermChallenge.fibPermCount k = 1 ∧ ∀ (p : Equiv.Perm (Fin k)), FibSumPermChallenge.IsValidFibPerm k p → ∀ (i : Fin k), (↑i : ℕ) + 1 + ((↑((p : Fin k → Fin k) i) : ℕ) + 1) ≠ Nat.fib (j + 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "FibSumPermChallenge.w_eq_floor_fib_div_sqrt5",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ↑(FibSumPermChallenge.w n) = ⌊↑(Nat.fib (n + 3)) / √5⌋",
+      "statement_sha256": "24c1d5c5e406bccdd80a4d2cb3c6e51900b72b5b66d25c69c4bb41a27bce5656",
+      "statement_typed": "∀ (n : ℕ), 1 ≤ n → (↑(FibSumPermChallenge.w n) : ℤ) = ⌊(↑(Nat.fib (n + 3)) : ℝ) / √5⌋"
+    }
+  ]
+}

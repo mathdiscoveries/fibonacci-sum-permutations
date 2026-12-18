@@ -1,0 +1,412 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "FibSumPerm/Defs.lean",
+      "source_sha256": "5aea2f625a5f3fb0c7b6db1a5c15347d9f785ac6cb6628665d0dafebfae1dc99",
+      "source_lines": 351,
+      "reader_sha256": "5aea2f625a5f3fb0c7b6db1a5c15347d9f785ac6cb6628665d0dafebfae1dc99",
+      "reader_lines": 351,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8dfd234e38ac18b4dca3d41507acd846bdb6227ea644d397e0b6ff48434c80cf",
+      "dossier_code_sha256": "f0399e50843dcb418330bc1075e5adff8e033d43414ea8bba3e04e789a9f4e25",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          253,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FibSumPerm/Main.lean",
+      "source_sha256": "96a0e0869bc5e54fd1664df6317815e0f12cbd35ba46f0ee99837be576e7f8d2",
+      "source_lines": 625,
+      "reader_sha256": "96a0e0869bc5e54fd1664df6317815e0f12cbd35ba46f0ee99837be576e7f8d2",
+      "reader_lines": 625,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "be1ea1e6f042fa1118a9369f472d9df04a09205b5bb9e0618f3abca0e3a97967",
+      "dossier_code_sha256": "f7aefea019496646801c8ad0a3141d5099b034e715f214e7814d6a085ec45b07",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "mod_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          372,
+          false,
+          "mod_doc"
+        ],
+        [
+          372,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ],
+        [
+          470,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "mod_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          502,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FibSumPerm/StepLemma.lean",
+      "source_sha256": "0c155679c984ab7ecb01f16d261b25c039b5a58555f22abc730801d95999553e",
+      "source_lines": 460,
+      "reader_sha256": "0c155679c984ab7ecb01f16d261b25c039b5a58555f22abc730801d95999553e",
+      "reader_lines": 460,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "1c86df6ddfbde02b2744efb5a9be858de38ed98b5bf849799b45c5b37aae124f",
+      "dossier_code_sha256": "a1438954540e001e3327bc632d97578732b6a7ac88a38983441994e9a3085565",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FibSumPerm/fidelity.json",
+      "source_sha256": "2c19d4cde16686f66dc8e2491cb46f20fd29edfd5ca0abe20dc44c9470f18749",
+      "source_lines": 132,
+      "reader_sha256": "af033f86541d90ddfce375383c203ae2e69c4bf4145e09784a03ecb92de04faf",
+      "reader_lines": 105,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "FibSumPerm/receipt.json",
+      "source_sha256": "e2e42dde38e1b8e2b4ee56237fa3233f4886bdabd40616427f9e8894bf36a0fb",
+      "source_lines": 1551,
+      "reader_sha256": "9ea7fc0a270a78627d1daa3bf4e174b6f36b1a8048eb915e693acca19f839d57",
+      "reader_lines": 1510,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "6159d552c36423159314b923eb582c9bf7ba86ae54d967d71c03e98002a2f3c8",
+      "source_lines": 42,
+      "reader_sha256": "d84fbc6beaf334d67af79f71e450b326ca0735cade83b76f1dbdb800a32295ee",
+      "reader_lines": 44,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "a6c2a08426100fdeb8d797c565d05b61acd01f6736b22a003da90b998f200dbe",
+      "source_lines": 253,
+      "reader_sha256": "2ad75843078214a02845e9b8a2ecacce2088c5372e967851098d72ad36f586ad",
+      "reader_lines": 236,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "013df1b5e0ddf78b0327e92d6a605e2dc7c0f8075a81ca5eb759a193cc9e1020",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}
