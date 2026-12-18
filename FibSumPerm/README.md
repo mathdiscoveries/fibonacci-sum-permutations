@@ -15,7 +15,7 @@ Unconditional Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) pure-kernel formalization o
 
 ## Main Results Formalized
 
-Let `fibPermCount k` denote the number `a(k)` of permutations `p` of `{1, ..., k}` (modeled faithfully via `Equiv.Perm (Fin k)` with 1-indexed values `i.1 + 1`) such that `(i + 1) + (p(i) + 1)` is a positive Fibonacci number (`Nat.fib j > 0`) for every `i` (OEIS A097082), and let `fibInvolCount k` denote the number `i(k)` of valid Fibonacci-sum *involutions* (`p.symm = p`). Let `w : ℕ → ℕ` be Layman's sequence (`w 0 = 0`, `w 1 = 1`, `w 2 = 2`, `w (n + 3) = F_{n+5} - w (n + 1) - 1`, giving `1, 2, 3, 5, 9, 15, 24, 39, 64, ...`), and `M4 k = F_k + F_{k-4} + ...` be Hajnal's partial-sum representation.
+Let `fibPermCount k` denote the number `a(k)` of permutations `p` of `{1, ..., k}` (modeled faithfully via `Equiv.Perm (Fin k)` with 1-indexed values `i.1 + 1`) such that `(i + 1) + (p(i) + 1)` is a positive Fibonacci number (`Nat.fib j > 0`) for every `i` (OEIS A097082), and let `fibInvolCount k` denote the number `i(k)` of valid Fibonacci-sum *involutions* (`p.symm = p`). Let `w : ℕ → ℕ` be Layman's sequence (`w 0 = 0`, `w 1 = 1`, `w 2 = 2`, `w (n + 3) = F_{n+5} - w (n + 1) - 1`, giving `1, 2, 3, 5, 9, 15, 24, 39, 64, ...`), and `M4 k = ∑_{j ≥ 0, k - 4*j ≥ 2} F_{k - 4*j}` (summing downward in steps of `4` and stopping at indices `≥ 2`, so `F_1` is excluded; e.g. `M4 5 = F_5 = 5`) be Hajnal's partial-sum representation.
 
 1. **Full Bi-Directional Characterization (`hajnal_conjecture_1`, `hajnal_conjecture_1_M4`)**:
    `∀ k ≥ 1, fibPermCount k = 1 ↔ ∃ n ≥ 1, k = w n` (equivalently `∃ l ≥ 2, k = M4 l`).
