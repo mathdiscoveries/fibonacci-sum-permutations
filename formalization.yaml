@@ -9,14 +9,16 @@ project:
     i + p(i) a Fibonacci number if and only if k = w(n) for some n >= 1
     (equivalently k = M4(l) for l >= 2), where Layman's sequence satisfies
     w(n) = floor(F_{n+3} / sqrt(5)). Formalizes the companion paper's proofs
-    of Hajnal's (2022) "only if" direction, Hajnal Conjecture 1 ("if" direction
+    of the "only if" direction of Hajnal (2022), Hajnal Conjecture 1 ("if" direction
     via the extension bound and Step Lemma), M4(n + 1) = w(n), and
-    Reshetnikov's floor formula (OEIS A097083). Main results: 7 of 7 in
-    pure-kernel Lean 4 (100%, all 7 compared in Palomar; Conjecture 8 open).
-    Abstract claims: 6 of 6 in Lean 4 (100%). AI systems generated and checked this work. No human
-    mathematician has yet refereed the proof. The companion paper and
-    verification archive are available at
-    https://mathdiscoveries.org/results/fibonacci-sum-permutations.
+    Reshetnikov's floor formula (OEIS A097083). Main theorems: 4 of 4 in
+    pure-kernel Lean 4 (100%: Theorems 1, 5, 6, 7); supporting results: 3 of 3
+    (Corollary 2, Propositions 3-4; 7 of 7 numbered proved results; Conjecture
+    8 open). Abstract claims: 6 of 6 in Lean 4 (100%). The standalone package
+    configures 8 compared theorems (awaiting updated Palomar comparison). AI
+    systems generated and checked this work. No human mathematician has yet
+    refereed the proof. The companion paper and verification archive are
+    available at https://mathdiscoveries.org/results/fibonacci-sum-permutations.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -28,6 +30,34 @@ classification:
   msc2020: ["05A05", "11B39"]
 
 sources:
+  - title: "Unique Fibonacci-Sum Permutations: Proof of Hajnal's Conjecture and Reshetnikov's Floor Formula"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.24673263"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24673263"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The companion paper. It states and proves in writing every compared
+      statement of this package (Theorems 1, 5, 6, and 7, Corollary 2, and
+      Propositions 3 and 4), and the Lean work formalizes them; no compared
+      statement goes beyond the paper. The uncompared library modules
+      FibSumPerm/SequenceFormulas.lean and FibSumPerm/StructureAndCounts.lean
+      additionally prove results the paper does not present: the conjectural
+      formula lines of OEIS A097083 (Detlefs (2011), Mathar (2011), Wasserman (2007)
+      bisections), the explicit unique permutation and its fixed-point count,
+      the involution-parity congruence, Sun's Corollary 1.1, and exponential
+      lower bounds at k = F_j - 1; these are not part of this Palomar
+      comparison. The "only if"
+      direction is Hajnal's printed theorem (listed above), of which the paper
+      gives a self-contained proof. Logged prior-work searches (arXiv, OEIS
+      edit histories, zbMATH, Semantic Scholar, OpenAlex, CORE 2026-11-20,
+      Google Scholar 2026-11-22) did not find a prior proof of the "if"
+      direction; MathSciNet, full zbMATH review, and print problem sections
+      remain unsearched. AI systems generated and checked this work. No human mathematician has yet
+      refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/fibonacci-sum-permutations.
   - title: "A short note on Layman permutations"
     authors:
       - "Peter Hajnal"
@@ -48,7 +78,7 @@ sources:
       - "John W. Layman"
     id: "https://oeis.org/A097083"
     type: other
-    location: "OEIS A097083 (Layman 2004; extension comment by D. Wasserman 2007; floor formula by V. Reshetnikov 2015)"
+    location: "OEIS A097083 (Layman (2004); extension comment by Wasserman (2007); recurrences and closed forms by Detlefs (2011) and Mathar (2011); floor formula by Reshetnikov (2015))"
     relationship: background
     note: >-
       Introduces the uniqueness sequence (alongside counts in OEIS A097082),
@@ -74,42 +104,49 @@ sources:
       layman_unique_strong independently prove those uniqueness counts. Sun
       also proves, in Corollary 1.1, that a valid involution exists for every
       positive k.
-  - title: "Unique Fibonacci-Sum Permutations: Proof of Hajnal's Conjecture and Reshetnikov's Floor Formula"
+  - title: "Some Properties of Fibonacci-Sum Set-Graphs"
     authors:
-      - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/fibonacci-sum-permutations"
+      - "E. G. Mphako-Banda"
+      - "J. Kok"
+      - "S. Naduvath"
+    id: "arXiv:1802.02452"
     type: paper
-    location: "https://mathdiscoveries.org/results/fibonacci-sum-permutations"
-    relationship: formalizes
-    author_endorsement: participated
-    note: >-
-      The companion paper. It states and proves in writing every compared
-      statement of this package (Theorems 1, 5, 6, and 7, Corollary 2, and
-      Propositions 3 and 4), and the Lean work formalizes them; no compared
-      statement goes beyond the paper. The uncompared library modules
-      FibSumPerm/SequenceFormulas.lean and FibSumPerm/StructureAndCounts.lean
-      additionally prove results the paper does not present: the conjectural
-      formula lines of OEIS A097083 (Detlefs 2011, Mathar 2011, Wasserman 2007
-      bisections), the explicit unique permutation and its fixed-point count,
-      the involution-parity congruence, Sun's Corollary 1.1, and exponential
-      lower bounds at k = F_j - 1; these are not part of this Palomar
-      comparison. The "only if"
-      direction is Hajnal's printed theorem (listed above), of which the paper
-      gives a self-contained proof. Logged prior-work searches (arXiv, OEIS
-      edit histories, zbMATH, Semantic Scholar, OpenAlex, CORE 2026-11-20,
-      Google Scholar 2026-11-22) did not find a prior proof of the "if"
-      direction; MathSciNet, full zbMATH review, and print problem sections
-      remain unsearched. AI systems generated and checked this work. No human mathematician has yet
-      refereed the proof.
+    location: "arXiv:1802.02452 (2018). https://arxiv.org/abs/1802.02452"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Neighbouring background result on colouring properties of Fibonacci-sum set-graphs, not permutations (not formalized here)."
+  - title: "Properties of the Fibonacci-sum graph"
+    authors:
+      - "A. Arman"
+      - "D. S. Gunderson"
+      - "P. C. Li"
+    id: "arXiv:1710.10303"
+    type: paper
+    location: "arXiv:1710.10303 (2017). https://arxiv.org/abs/1710.10303"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Neighbouring background result on Hamiltonian paths, degrees, and bipartiteness of the simple loop-free Fibonacci-sum graph, not permutation counts (abstract and targeted search only; not formalized here)."
+  - title: "Representations with k-generalized Fibonacci numbers"
+    authors:
+      - "T. P. Chalebgwa"
+      - "L. Szalay"
+    id: "arXiv:2608.23193"
+    type: paper
+    location: "arXiv:2608.23193 (2026). https://arxiv.org/abs/2608.23193"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Neighbouring background result encountering OEIS A097083 in Tribonacci-representation counts without treating permutations (abstract and targeted passage check only; not formalized here)."
 
 related_formalizations: []
 
 status:
   scope: >-
     Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
-    sorry, zero native_decide) across all 7 main results (8 compared theorems):
-    hajnal_conjecture_1, hajnal_conjecture_1_M4, M4_eq_w, extension_count_ge,
-    step_lemma, layman_unique_strong, layman_unique_if, and
+    sorry, zero native_decide) across all 4 main theorems and 3 supporting
+    results (7 of 7 numbered proved results; 8 compared theorems configured in
+    Challenge.lean/comparator.json, awaiting updated Palomar Comparator
+    verification): hajnal_conjecture_1, hajnal_conjecture_1_M4, M4_eq_w,
+    extension_count_ge, step_lemma, layman_unique_strong, layman_unique_if, and
     w_eq_floor_fib_div_sqrt5.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -120,11 +157,7 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: >-
-        Human-directed automated research and Lean 4 formalization workflow
-        using AI systems paired with the Lean 4 kernel (lake build,
-        Verify.lean) and Palomar Comparator; individual AI model versions and
-        session logs are unrecorded in this archive.
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -133,18 +166,11 @@ automation:
         The human author selected the problem scope, built and operated the
         automated workflow, and curated the published repository; automated AI
         systems carried out mathematical discovery, proof drafting, Lean 4
-        formalization, and statement-fidelity checks, while mechanical
-        verification was performed by the Lean 4 kernel and Palomar Comparator.
+        formalization, and statement-fidelity checks, while local mechanical
+        verification was performed by the Lean 4 kernel and independent Palomar
+        Comparator verification runs after submission.
   spend_usd: "not tracked"
-  notes: >-
-    Generated and checked by AI systems. Role split: the human author defined
-    the problem scope, operated the automated workflow, and curated the release
-    without manually authoring or refereeing the proofs; automated AI systems
-    handled mathematical discovery, Lean 4 formalization, and
-    statement-fidelity checks, while the Lean 4 kernel (lake build and
-    Verify.lean axiom checks) and Palomar Comparator performed mechanical proof
-    checking. Specific AI model versions are unrecorded in this archive. No
-    human mathematician has yet refereed the proof.
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: ""
@@ -156,12 +182,14 @@ review:
   notes: >-
     Automated statement-fidelity review by AI review systems examined the
     formal theorem statements, definitions, sanity witnesses, and domain guards
-    against the informal mathematical claims (comparing blind English
-    back-translations against the source claims, as documented in
-    FibSumPerm/fidelity.json). Mechanical verification was checked via lake
-    build and FibSumPerm/Verify.lean (zero sorry, zero native_decide, standard
-    axioms propext, Quot.sound, Classical.choice only). No human mathematician
-    has yet refereed the proof.
+    against the informal mathematical claims; FibSumPerm/fidelity.json records
+    the source claims, Lean declaration hashes, fidelity judgments, and domain
+    checks (any separate internal review logs are omitted from the public
+    export). Mechanical verification was checked locally via lake build and
+    FibSumPerm/Verify.lean (zero sorry in Solution.lean and the proved library,
+    zero native_decide, standard axioms propext, Quot.sound, Classical.choice
+    only; Challenge.lean holds the 8 intentional comparator sorry stubs). No
+    human mathematician has yet refereed the proof.
 
 alignment:
   namespace: "FibSumPermChallenge"
@@ -190,7 +218,7 @@ alignment:
       lean: "FibSumPermChallenge.step_lemma"
       module: "Challenge"
       status: proved
-      note: "Propagates uniqueness and absence of sum F_{j+2} from [t] to [k] under the Fibonacci scale hypotheses (Theorem 5 of the companion paper)."
+      note: "Propagates uniqueness and absence of sum F_j on [t] to uniqueness and absence of sum F_{j+2} on [k] under the Fibonacci scale hypotheses (Theorem 5 of the companion paper)."
     - source: "Strengthened uniqueness invariant (Theorem 6)"
       lean: "FibSumPermChallenge.layman_unique_strong"
       module: "Challenge"
@@ -207,4 +235,4 @@ alignment:
       status: proved
       note: "Closed-form floor identity for all n >= 1 (conjectured by Reshetnikov 2015, OEIS A097083; Theorem 7 of the companion paper)."
 
-acknowledgements: "Built on Lean 4 and Mathlib."
+acknowledgements: "Built on Lean 4 and Mathlib; neighbouring results found in the full prior-work search: E. G. Mphako-Banda, J. Kok and S. Naduvath, Some Properties of Fibonacci-Sum Set-Graphs (arXiv:1802.02452, 2018)."
