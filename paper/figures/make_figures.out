@@ -1,0 +1,4 @@
+All three 300-DPI body figures generated in hughes-article palette.
+Figure 1 (block_reversal_and_step.png): k=24=w_7 sums=[2, 5, 13, 34], avoids 21 and 8.
+Figure 2 (lucas_sandwich_and_floor.png): n=1..20 frac range=[0.200016, 0.813777].
+Figure 3 (small_cases_and_counts.png): unique=[1, 2, 3, 5, 9, 15, 24, 39], records=[4, 7, 12, 20, 33], a(19)=96, a(12)=20.

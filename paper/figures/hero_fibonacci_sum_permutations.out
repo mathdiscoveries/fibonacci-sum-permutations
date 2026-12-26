@@ -1,0 +1,5 @@
+hero_fibonacci_sum_permutations.png generated (6.30x1.52 in = 4.14:1, 1:1 print scale, all fonts >= 8.0pt, 300 DPI)
+k=6 detour: a(6)=2, forced sum 8, detour sum 5
+k=24=w_7 unique sums: [2, 5, 13, 34] (avoids 21 and 8)
+unique_k_le_39: [1, 2, 3, 5, 9, 15, 24, 39]
+max_count_k33: a(33)=10800
