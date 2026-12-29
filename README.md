@@ -10,7 +10,7 @@ every $i + p(i)$ a Fibonacci number if and only if $k = w(n)$ for some $n \ge 1$
 (equivalently, $k = M_4(\ell)$ for some $\ell \ge 2$), where Layman's sequence is
 $w(n) = \lfloor F_{n+3}/\sqrt{5} \rfloor$ for $n \ge 1$.
 
-Main theorems: 4 of 4 in pure-kernel Lean 4 (100%: Theorems 1, 5, 6, 7); supporting results: 3 of 3 in pure-kernel Lean 4 (Corollary 2, Propositions 3–4; 7 of 7 numbered proved results total; 0 certificate-only, 0 written-only; Conjecture 8 open and excluded from proved denominators). Abstract claims: 6 of 6 in pure-kernel Lean 4 (100%). The standalone package configures 8 compared theorems in `Challenge.lean`/`comparator.json` covering all 4 main theorems and 3 supporting results (including the uniqueness projection of Theorem 6); version 3 of the Palomar entry PALOMAR-2026-11-22-000029 lists these 8 theorems.
+Main theorems: 4 of 4 in pure-kernel Lean 4 (100%: Theorems 1, 5, 6, 7); supporting results: 3 of 3 in pure-kernel Lean 4 (Corollary 2, Propositions 3–4; 7 of 7 numbered proved results total; 0 certificate-only, 0 written-only; Conjecture 8 open and excluded from proved denominators). Abstract claims: 6 of 6 in pure-kernel Lean 4 (100%). The standalone package configures 8 compared theorems in `Challenge.lean`/`comparator.json` covering all 4 main theorems and 3 supporting results (including the uniqueness projection of Theorem 6); this package is registered as PALOMAR-2026-11-22-000029, and version 3 of that entry lists these 8 theorems.
 
 ## Compared Theorems (`Challenge.lean` / `comparator.json`)
 
