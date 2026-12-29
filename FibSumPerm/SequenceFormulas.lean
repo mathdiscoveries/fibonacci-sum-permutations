@@ -12,9 +12,9 @@ import Mathlib.Tactic
 /-!
 # Closed Forms, Recurrences, Bisections, Binet Floor, and Zeckendorf Support for `w`
 
-Unconditional Lean 4 formalization of the full family of algebraic, arithmetic, and
-analytic identities for Layman's sequence `w` (OEIS A097083), resolving every conditional
-formula historically listed in the OEIS entry:
+Unconditional Lean 4 formalization of algebraic, arithmetic, and analytic identities
+for Layman's sequence `w` (OEIS A097083), proving closed forms, recurrences,
+bisections, and Binet floor formulas historically listed in the OEIS entry:
 
 1. **Lucas floor & period-4 mod-5 cycle (Mathar 2011; Chalebgwa–Szalay 2026)**:
    `w n = lucas (n + 3) / 5` for all `n ≥ 1`, with `lucas m % 5 ≠ 0` and period 4.
@@ -22,7 +22,8 @@ formula historically listed in the OEIS entry:
    - Detlefs's Fibonacci-plus-triangular-parity recurrence:
      `w (n + 2) = w (n + 1) + w n + ((n + 2) * (n + 3) / 2) % 2`
    - Order-4 inhomogeneous recurrence: `w (n + 4) = w (n + 3) + w (n + 1) + w n + 1`
-   - Mathar's minimal order-5 homogeneous recurrence:
+   - Mathar's order-5 homogeneous recurrence identity (proved as a recurrence identity;
+     minimality — ruling out lower-order recurrences — is not formalized in Lean):
      `w (n + 5) + w (n + 3) + w n = 2 * w (n + 4) + w (n + 2)`
    - Period-12 congruence modulo 4: `w (n + 12) % 4 = w n % 4`.
 3. **Odd and even bisections (Wasserman 2007, OEIS A064831 & A059840; Ohtsuka–Nakamura 2008)**:
@@ -118,8 +119,9 @@ theorem w_order_four_recurrence (n : ℕ) :
   simp only [Nat.add_assoc, Nat.reduceAdd] at h1 h2 h3 hf ⊢
   omega
 
-/-- **Mathar (2011) minimal 5th-order homogeneous linear recurrence** (matching the
-generating function `x / ((1 - x)(1 + x^2)(1 - x - x^2))`):
+/-- **Mathar (2011) order-5 homogeneous linear recurrence identity** (proved as a
+recurrence identity; minimality — ruling out lower-order recurrences — is not formalized
+in Lean; matching the generating function `x / ((1 - x)(1 + x^2)(1 - x - x^2))`):
 `w (n + 5) + w (n + 3) + w n = 2 * w (n + 4) + w (n + 2)` for all `n : ℕ`. -/
 theorem w_order_five_recurrence (n : ℕ) :
     w (n + 5) + w (n + 3) + w n = 2 * w (n + 4) + w (n + 2) := by

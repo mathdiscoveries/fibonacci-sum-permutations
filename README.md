@@ -10,7 +10,7 @@ every $i + p(i)$ a Fibonacci number if and only if $k = w(n)$ for some $n \ge 1$
 (equivalently, $k = M_4(\ell)$ for some $\ell \ge 2$), where Layman's sequence is
 $w(n) = \lfloor F_{n+3}/\sqrt{5} \rfloor$ for $n \ge 1$.
 
-Main theorems: 4 of 4 in pure-kernel Lean 4 (100%: Theorems 1, 5, 6, 7); supporting results: 3 of 3 in pure-kernel Lean 4 (Corollary 2, Propositions 3–4; 7 of 7 numbered proved results total; 0 certificate-only, 0 written-only; Conjecture 8 open and excluded from proved denominators). Abstract claims: 6 of 6 in pure-kernel Lean 4 (100%). The standalone package configures 8 compared theorems in `Challenge.lean`/`comparator.json` covering all 4 main theorems and 3 supporting results (including the uniqueness projection of Theorem 6), awaiting updated Palomar Comparator verification (the earlier published v2 snapshot covers four of the seven numbered results).
+Main theorems: 4 of 4 in pure-kernel Lean 4 (100%: Theorems 1, 5, 6, 7); supporting results: 3 of 3 in pure-kernel Lean 4 (Corollary 2, Propositions 3–4; 7 of 7 numbered proved results total; 0 certificate-only, 0 written-only; Conjecture 8 open and excluded from proved denominators). Abstract claims: 6 of 6 in pure-kernel Lean 4 (100%). The standalone package configures 8 compared theorems in `Challenge.lean`/`comparator.json` covering all 4 main theorems and 3 supporting results (including the uniqueness projection of Theorem 6); version 3 of the Palomar entry PALOMAR-2026-11-22-000029 lists these 8 theorems.
 
 ## Compared Theorems (`Challenge.lean` / `comparator.json`)
 
@@ -29,8 +29,10 @@ AI systems generated and checked this work. No human mathematician has yet refer
 ```bash
 lake build Challenge Solution FibSumPerm
 lake env lean FibSumPerm/Verify.lean
-lake comparator --paranoid --inadvisably-no-sandbox
+lake env lean FibSumPerm/Sanity.lean
 ```
+
+Palomar Comparator checking (`Challenge.lean` against `Solution.lean` via `comparator.json`) is not bundled as a local `lake` command in this repository's `lakefile.toml`; it runs externally in the pinned Palomar preflight workflow (`.github/workflows/palomar-preflight.yml`) or against a separate Palomar Comparator installation.
 
 ## Prior Work and Antecedents
 
@@ -41,4 +43,4 @@ lake comparator --paranoid --inadvisably-no-sandbox
 - **T. P. Chalebgwa and L. Szalay**, *"Representations with k-generalized Fibonacci numbers"* (`https://arxiv.org/abs/2608.23193`, 2026) — neighbouring background result encountering the numerical sequence A097083 in Tribonacci-representation counts without treating permutations (abstract and targeted passage check only; not formalized here).
 - **E. G. Mphako-Banda, J. Kok and S. Naduvath**, *"Some Properties of Fibonacci-Sum Set-Graphs"* (`https://arxiv.org/abs/1802.02452`, 2018) — a neighbouring result: colouring properties of Fibonacci-sum set-graphs; nothing on permutations.
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`. In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": "FibSumPerm/Defs.lean",
@@ -8,7 +8,7 @@
       "source_lines": 351,
       "reader_sha256": "5aea2f625a5f3fb0c7b6db1a5c15347d9f785ac6cb6628665d0dafebfae1dc99",
       "reader_lines": 351,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "8dfd234e38ac18b4dca3d41507acd846bdb6227ea644d397e0b6ff48434c80cf",
       "dossier_code_sha256": "f0399e50843dcb418330bc1075e5adff8e033d43414ea8bba3e04e789a9f4e25",
       "dossier_doc_slots": [
@@ -160,7 +160,7 @@
       "source_lines": 625,
       "reader_sha256": "96a0e0869bc5e54fd1664df6317815e0f12cbd35ba46f0ee99837be576e7f8d2",
       "reader_lines": 625,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "be1ea1e6f042fa1118a9369f472d9df04a09205b5bb9e0618f3abca0e3a97967",
       "dossier_code_sha256": "f7aefea019496646801c8ad0a3141d5099b034e715f214e7814d6a085ec45b07",
       "dossier_doc_slots": [
@@ -307,12 +307,231 @@
       ]
     },
     {
+      "path": "FibSumPerm/Sanity.lean",
+      "source_sha256": "9220cb8ff1edd48b657d1c468a30594a263c3240df90b2815acb96e168302a76",
+      "source_lines": 94,
+      "reader_sha256": "9220cb8ff1edd48b657d1c468a30594a263c3240df90b2815acb96e168302a76",
+      "reader_lines": 94,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b9807aebab47b65b77312fd365cfc1a0bf317f92ca4c198090df12057c958a06",
+      "dossier_code_sha256": "0354a161db4b805effb94bc30204bc30c7d08d864b58cb3f60056f1c0d30d1a8",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FibSumPerm/SequenceFormulas.lean",
+      "source_sha256": "a2113359bae8408f08563d9ec439f0521341d360b617bb618b5e3eb8728185bb",
+      "source_lines": 414,
+      "reader_sha256": "a2113359bae8408f08563d9ec439f0521341d360b617bb618b5e3eb8728185bb",
+      "reader_lines": 414,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "bf3924b4e2c83e15803f80f7b7d9df02e8c8576491cf26efe50e3fb81f83c87e",
+      "dossier_code_sha256": "c327e1f87624eb2332e303ef00720160daa8ea22227a01334c024cc111627be8",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "mod_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "mod_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "mod_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          244,
+          false,
+          "decl_doc"
+        ],
+        [
+          258,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "FibSumPerm/StepLemma.lean",
       "source_sha256": "0c155679c984ab7ecb01f16d261b25c039b5a58555f22abc730801d95999553e",
       "source_lines": 460,
       "reader_sha256": "0c155679c984ab7ecb01f16d261b25c039b5a58555f22abc730801d95999553e",
       "reader_lines": 460,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "1c86df6ddfbde02b2744efb5a9be858de38ed98b5bf849799b45c5b37aae124f",
       "dossier_code_sha256": "a1438954540e001e3327bc632d97578732b6a7ac88a38983441994e9a3085565",
       "dossier_doc_slots": [
@@ -372,31 +591,31 @@
       "path": "FibSumPerm/fidelity.json",
       "source_sha256": "2c19d4cde16686f66dc8e2491cb46f20fd29edfd5ca0abe20dc44c9470f18749",
       "source_lines": 132,
-      "reader_sha256": "af033f86541d90ddfce375383c203ae2e69c4bf4145e09784a03ecb92de04faf",
-      "reader_lines": 105,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "22aa7e5015cac6019b995a0da0fffea7fbcfdf10eece9c42e465e4da43716803",
+      "reader_lines": 106,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "FibSumPerm/receipt.json",
-      "source_sha256": "e2e42dde38e1b8e2b4ee56237fa3233f4886bdabd40616427f9e8894bf36a0fb",
-      "source_lines": 1551,
-      "reader_sha256": "9ea7fc0a270a78627d1daa3bf4e174b6f36b1a8048eb915e693acca19f839d57",
-      "reader_lines": 1510,
+      "source_sha256": "b600504fb6802888734bb7976804645f7830406442cbf11c0324507a24877872",
+      "source_lines": 1596,
+      "reader_sha256": "8b0c3bd4d4d1d3ef8da30762f16767e18e4fb3a24ca4397cb5d74b00c4e491ec",
+      "reader_lines": 1511,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "6159d552c36423159314b923eb582c9bf7ba86ae54d967d71c03e98002a2f3c8",
-      "source_lines": 42,
-      "reader_sha256": "d84fbc6beaf334d67af79f71e450b326ca0735cade83b76f1dbdb800a32295ee",
-      "reader_lines": 44,
+      "source_sha256": "958c1415b8fa1c8a5d518bcbc7bcfee0685668a6a31fd17e0ca34744b3654b22",
+      "source_lines": 44,
+      "reader_sha256": "89b6ccc57075207bbf7e756bb9066cbbfb295e73b67e54ce3e95dfd0679bf188",
+      "reader_lines": 46,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "7356d3258d7c43c4341ab5431d527ebdde5f335b3addbd5437399b05a6a6cedc",
+      "source_sha256": "44e4a0956ba2f4a16a2beffd08f97cf89a93920219e74a414361b111279fbd65",
       "source_lines": 255,
-      "reader_sha256": "2b13b26e0b39995b2229801613bf23fa16122e30a8f9feadc0362a9a2bcc0023",
+      "reader_sha256": "98db9a212d52c5e9185d66223dfd4b687fffa71708c9b45f90cb4c33c1f72b33",
       "reader_lines": 238,
       "summary": "standalone reader metadata export"
     },

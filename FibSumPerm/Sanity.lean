@@ -8,10 +8,10 @@ module
 public import FibSumPerm
 
 /-!
-# Definition Sanity Tests and Non-Vacuity Witnesses for `FibSumPermChallenge`
+# Definition Sanity Tests and Hypothesis-Satisfiability Witnesses for `FibSumPermChallenge`
 
 Pure-kernel positive and negative definition checks for every definition in
-`Challenge.lean`, plus non-vacuity witnesses for every quantified theorem in
+`Challenge.lean`, plus hypothesis-satisfiability witnesses for every quantified theorem in
 `Challenge.lean`. Zero `sorry`, zero `native_decide`, standard axioms only.
 -/
 
@@ -66,19 +66,19 @@ theorem M4_pos : M4 4 = 3 := rfl
 
 theorem M4_neg : M4 4 ≠ 0 := by decide
 
-/-! ## Non-vacuity witnesses for every quantified theorem in `Challenge.lean` -/
+/-! ## Hypothesis-satisfiability witnesses for every quantified theorem in `Challenge.lean` -/
 
-/-- Non-vacuity witness for `hajnal_conjecture_1`, `hajnal_conjecture_1_M4`,
+/-- Hypothesis-satisfiability witness for `hajnal_conjecture_1`, `hajnal_conjecture_1_M4`,
 `M4_eq_w`, `layman_unique_strong`, `layman_unique_if`, and `w_eq_floor_fib_div_sqrt5`. -/
 theorem nonvac_pos_nat : ∃ (k : ℕ) (_ : 1 ≤ k), True :=
   ⟨1, le_rfl, trivial⟩
 
-/-- Non-vacuity witness for `extension_count_ge`: `(k, s) = (2, 3)`. -/
+/-- Hypothesis-satisfiability witness for `extension_count_ge`: `(k, s) = (2, 3)`. -/
 theorem nonvac_extension_count_ge :
     ∃ (k s : ℕ) (_ : IsFib s) (_ : k < s) (_ : s ≤ 2 * k), True :=
   ⟨2, 3, isFib_pos, by decide, by decide, trivial⟩
 
-/-- Non-vacuity witness for `step_lemma`: `(j, k, t) = (3, 5, 2)`. -/
+/-- Hypothesis-satisfiability witness for `step_lemma`: `(j, k, t) = (3, 5, 2)`. -/
 theorem nonvac_step_lemma :
     ∃ (j k t : ℕ) (_ : 3 ≤ j) (_ : Nat.fib (j + 2) ≤ k)
       (_ : 2 * k < Nat.fib (j + 3) + Nat.fib (j + 2))
